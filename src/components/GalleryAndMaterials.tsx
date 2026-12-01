@@ -1,0 +1,456 @@
+import { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'motion/react';
+import { X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { RENDERS, MATERIALS, type RenderAsset } from '../data/projectData';
+import { ArchitecturalImage } from './ArchitecturalImage';
+
+const GALLERY_LEFT: RenderAsset[] = [
+  RENDERS.dormitorio1,
+  RENDERS.barbacoa2,
+  RENDERS.dormitorio2,
+  RENDERS.garaje,
+];
+
+const GALLERY_RIGHT: RenderAsset[] = [
+  RENDERS.barbacoa1,
+  RENDERS.piscina2,
+  RENDERS.cocina1,
+  RENDERS.gym1,
+];
+
+const ALL_GALLERY: RenderAsset[] = [
+  RENDERS.dormitorio1,
+  RENDERS.barbacoa1,
+  RENDERS.barbacoa2,
+  RENDERS.piscina2,
+  RENDERS.dormitorio2,
+  RENDERS.cocina1,
+  RENDERS.garaje,
+  RENDERS.gym1,
+];
+
+export function GalleryAndMaterials() {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion() ?? false;
+
+  const { scrollYProgress } = useScroll({
+    target: galleryRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Differential vertical parallax between asymmetric columns
+  const leftColumnY = useTransform(scrollYProgress, [0, 1], [32, -48]);
+  const rightColumnY = useTransform(scrollYProgress, [0, 1], [-24, 56]);
+
+  // Lightbox state
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  // Material selector state
+  const [activeMaterialId, setActiveMaterialId] = useState<string>(MATERIALS[0].id);
+  const activeMaterial =
+    MATERIALS.find((m) => m.id === activeMaterialId) ?? MATERIALS[0];
+
+  const openLightbox = (render: RenderAsset) => {
+    const idx = ALL_GALLERY.findIndex((item) => item.id === render.id);
+    setLightboxIndex(idx >= 0 ? idx : 0);
+    setIsZoomed(false);
+  };
+
+  const closeLightbox = () => {
+    setLightboxIndex(null);
+    setIsZoomed(false);
+  };
+
+  const stepLightbox = (delta: number) => {
+    setLightboxIndex((prev) => {
+      if (prev === null) return null;
+      return (prev + delta + ALL_GALLERY.length) % ALL_GALLERY.length;
+    });
+    setIsZoomed(false);
+  };
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex]);
+
+  const currentLightboxItem = lightboxIndex !== null ? ALL_GALLERY[lightboxIndex] : null;
+
+  return (
+    <>
+      {/* 6A. ASYMMETRIC EDITORIAL PARALLAX GALLERY */}
+      <section
+        id="galeria"
+        ref={galleryRef}
+        className="relative w-full bg-[#0B0C0B] border-t border-[#EAE6DF]/10 py-24 sm:py-36 px-6 sm:px-12 overflow-hidden"
+        aria-label="Galería Editorial Arquitectónica"
+      >
+        <div className="max-w-[1440px] mx-auto">
+          {/* Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#EAE6DF]/12 pb-8">
+            <div>
+              <p className="font-mono text-[11px] tracking-[0.22em] text-[#B89B72] uppercase">
+                05 · Archivo Fotográfico
+              </p>
+              <h2 className="mt-3 font-serif text-[clamp(2.2rem,4.5vw,4rem)] font-light text-[#EAE6DF] leading-[1.04]">
+                Espacios de Luz, Piedra y Calma
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-[#9D988F] font-light leading-relaxed">
+              Una lectura editorial de interiores, terrazas y pabellones exteriores. Pulsa sobre
+              cualquier encuadre para abrir la vista a pantalla completa con zoom de detalle.
+            </p>
+          </div>
+
+          {/* Asymmetric 2-Column Differential Parallax Grid */}
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column (7 cols on md+) */}
+            <motion.div
+              style={prefersReducedMotion ? undefined : { y: leftColumnY }}
+              className="md:col-span-7 flex flex-col gap-12 lg:gap-16 will-change-transform"
+            >
+              {GALLERY_LEFT.map((item, idx) => (
+                <figure key={item.id} className="group">
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(item)}
+                    data-cursor="VER ESPACIO"
+                    className={`relative block w-full overflow-hidden border border-[#EAE6DF]/12 bg-[#141614] text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89B72] ${
+                      idx % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[16/10]'
+                    }`}
+                  >
+                    <ArchitecturalImage
+                      render={item}
+                      imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C0B]/60 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-300" />
+                  </button>
+                  <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-b border-[#EAE6DF]/10 pb-3">
+                    <div>
+                      <span className="font-serif text-xl sm:text-2xl font-light text-[#EAE6DF]">
+                        {item.title}
+                      </span>
+                      <span className="block mt-1 font-mono text-[11px] tracking-[0.14em] text-[#9D988F] uppercase">
+                        {item.space}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] tracking-[0.16em] text-[#B89B72] tabular-nums shrink-0">
+                      {item.elevation}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </motion.div>
+
+            {/* Right Column (5 cols on md+, offset downward for editorial rhythm) */}
+            <motion.div
+              style={prefersReducedMotion ? undefined : { y: rightColumnY }}
+              className="md:col-span-5 md:mt-20 flex flex-col gap-12 lg:gap-16 will-change-transform"
+            >
+              {GALLERY_RIGHT.map((item, idx) => (
+                <figure key={item.id} className="group">
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(item)}
+                    data-cursor="VER ESPACIO"
+                    className={`relative block w-full overflow-hidden border border-[#EAE6DF]/12 bg-[#141614] text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89B72] ${
+                      idx % 2 === 0 ? 'aspect-[4/5]' : 'aspect-[4/3]'
+                    }`}
+                  >
+                    <ArchitecturalImage
+                      render={item}
+                      imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C0B]/60 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-300" />
+                  </button>
+                  <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-b border-[#EAE6DF]/10 pb-3">
+                    <div>
+                      <span className="font-serif text-xl sm:text-2xl font-light text-[#EAE6DF]">
+                        {item.title}
+                      </span>
+                      <span className="block mt-1 font-mono text-[11px] tracking-[0.14em] text-[#9D988F] uppercase">
+                        {item.space}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] tracking-[0.16em] text-[#B89B72] tabular-nums shrink-0">
+                      {item.elevation}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6B. INTERACTIVE MATERIAL PALETTE ("PALETA MATÉRICA") */}
+      <section
+        id="materialidad"
+        className="relative w-full bg-[#141614] border-t border-[#EAE6DF]/10 py-24 sm:py-32 px-6 sm:px-12"
+        aria-label="Paleta Matérica"
+      >
+        <div className="max-w-[1440px] mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#EAE6DF]/12 pb-8">
+            <div>
+              <p className="font-mono text-[11px] tracking-[0.22em] text-[#B89B72] uppercase">
+                06 · Selección Constructiva
+              </p>
+              <h2 className="mt-3 font-serif text-[clamp(2.2rem,4.5vw,4rem)] font-light text-[#EAE6DF] uppercase leading-[1.02]">
+                Paleta Matérica
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-[#9D988F] font-light leading-relaxed">
+              Cuatro materiales nobles definen la identidad táctil de Villas Ostolaza. Explora cada
+              muestra para descubrir en qué espacio cobra protagonismo.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left: 4 Interactive Material Cards */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {MATERIALS.map((mat) => {
+                const isActive = mat.id === activeMaterial.id;
+                return (
+                  <button
+                    key={mat.id}
+                    type="button"
+                    onMouseEnter={() => setActiveMaterialId(mat.id)}
+                    onFocus={() => setActiveMaterialId(mat.id)}
+                    onClick={() => setActiveMaterialId(mat.id)}
+                    data-cursor="EXPLORAR"
+                    className={`group relative text-left p-6 border transition-all duration-300 flex flex-col justify-between min-h-[250px] overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89B72] ${
+                      isActive
+                        ? 'border-[#B89B72] bg-[#0B0C0B]'
+                        : 'border-[#EAE6DF]/12 bg-[#0F110F] hover:border-[#EAE6DF]/35'
+                    }`}
+                  >
+                    {/* Subtle photo wash on hover/active */}
+                    <div
+                      className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                        isActive ? 'opacity-20' : 'opacity-0 group-hover:opacity-15'
+                      }`}
+                    >
+                      <ArchitecturalImage render={mat.render} />
+                    </div>
+
+                    <div className="relative z-10 flex items-start justify-between gap-4">
+                      {/* Tactile Material Swatch */}
+                      <span
+                        aria-hidden="true"
+                        style={{ background: mat.swatchStyle }}
+                        className="w-12 h-12 border border-[#EAE6DF]/25 shrink-0 shadow-inner"
+                      />
+                      <span className="font-mono text-[11px] tracking-[0.18em] text-[#B89B72] tabular-nums">
+                        {mat.index}
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 mt-6">
+                      <h3 className="font-serif text-2xl font-light text-[#EAE6DF] leading-snug">
+                        {mat.name}
+                      </h3>
+                      <p className="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#9D988F] uppercase">
+                        {mat.origin}
+                      </p>
+
+                      {/* Revealed Room Assignment */}
+                      <div
+                        className={`mt-4 pt-3 border-t transition-colors duration-300 flex items-center justify-between gap-2 ${
+                          isActive ? 'border-[#B89B72]/50 text-[#EAE6DF]' : 'border-[#EAE6DF]/10 text-[#9D988F]'
+                        }`}
+                      >
+                        <span className="text-xs font-light truncate">{mat.room}</span>
+                        <ArrowUpRight
+                          className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                            isActive ? 'text-[#B89B72] translate-x-0.5 -translate-y-0.5' : ''
+                          }`}
+                          strokeWidth={1.5}
+                        />
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: Synchronized Architectural Space Reveal Showcase */}
+            <div className="lg:col-span-6 relative border border-[#EAE6DF]/15 bg-[#0B0C0B] overflow-hidden min-h-[420px] flex flex-col justify-between">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeMaterial.id}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0"
+                >
+                  <ArchitecturalImage render={activeMaterial.render} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0B] via-[#0B0C0B]/45 to-[#0B0C0B]/30" />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Top Tag */}
+              <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-[#EAE6DF]/90">
+                <span className="text-[#B89B72]">Aplicación en Proyecto</span>
+                <span className="tabular-nums">{activeMaterial.cota}</span>
+              </div>
+
+              {/* Bottom Material Specification Overlay */}
+              <div className="relative z-10 p-6 sm:p-8 mt-auto">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeMaterial.id + '-meta'}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <p className="font-mono text-[11px] tracking-[0.18em] text-[#B89B72] uppercase">
+                      {activeMaterial.room}
+                    </p>
+                    <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#EAE6DF]">
+                      {activeMaterial.name}
+                    </h3>
+                    <p className="mt-3 text-sm text-[#EAE6DF]/85 font-light leading-relaxed max-w-lg">
+                      {activeMaterial.description}
+                    </p>
+                    <div className="mt-5 pt-4 border-t border-[#EAE6DF]/18 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.14em] text-[#9D988F] uppercase">
+                      <span>Acabado: {activeMaterial.finish}</span>
+                      <button
+                        type="button"
+                        onClick={() => openLightbox(activeMaterial.render)}
+                        className="text-[#EAE6DF] hover:text-[#B89B72] transition-colors underline underline-offset-4"
+                      >
+                        Ampliar fotografía
+                      </button>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FULL-SCREEN EDITORIAL LIGHTBOX WITH ZOOM */}
+      <AnimatePresence>
+        {currentLightboxItem && (
+          <motion.div
+            key="ostolaza-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={currentLightboxItem.title}
+            className="fixed inset-0 z-[80] bg-[#0B0C0B]/96 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
+          >
+            {/* Top Lightbox Bar */}
+            <div className="flex items-center justify-between gap-4 border-b border-[#EAE6DF]/12 pb-4">
+              <div className="font-mono text-[11px] tracking-[0.18em] text-[#9D988F] uppercase">
+                <span className="text-[#B89B72] tabular-nums">
+                  {String((lightboxIndex ?? 0) + 1).padStart(2, '0')} /{' '}
+                  {String(ALL_GALLERY.length).padStart(2, '0')}
+                </span>
+                <span aria-hidden="true" className="mx-2.5 text-[#EAE6DF]/30">
+                  ·
+                </span>
+                <span className="text-[#EAE6DF]">{currentLightboxItem.space}</span>
+                <span aria-hidden="true" className="hidden sm:inline mx-2.5 text-[#EAE6DF]/30">
+                  ·
+                </span>
+                <span className="hidden sm:inline tabular-nums">
+                  {currentLightboxItem.elevation}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsZoomed((z) => !z)}
+                  className="inline-flex items-center gap-2 px-3 py-2 border border-[#EAE6DF]/20 hover:border-[#B89B72] text-[#EAE6DF] font-mono text-[10px] tracking-[0.16em] uppercase transition-colors"
+                >
+                  {isZoomed ? (
+                    <>
+                      <ZoomOut className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      <span className="hidden sm:inline">100%</span>
+                    </>
+                  ) : (
+                    <>
+                      <ZoomIn className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      <span className="hidden sm:inline">Zoom</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={closeLightbox}
+                  aria-label="Cerrar galería"
+                  className="p-2 border border-[#EAE6DF]/20 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                >
+                  <X className="w-4 h-4" strokeWidth={1.5} />
+                </button>
+              </div>
+            </div>
+
+            {/* Center Zoomable Image Stage */}
+            <div className="relative flex-1 my-4 flex items-center justify-center overflow-hidden">
+              <button
+                type="button"
+                onClick={() => stepLightbox(-1)}
+                aria-label="Imagen anterior"
+                className="absolute left-2 sm:left-4 z-20 p-3 border border-[#EAE6DF]/20 bg-[#0B0C0B]/70 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5" strokeWidth={1.5} />
+              </button>
+
+              <motion.div
+                key={currentLightboxItem.id}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: isZoomed ? 1.55 : 1 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => setIsZoomed((z) => !z)}
+                className="w-full max-w-5xl h-[62vh] sm:h-[70vh] border border-[#EAE6DF]/12 overflow-hidden cursor-zoom-in"
+              >
+                <ArchitecturalImage render={currentLightboxItem} priority />
+              </motion.div>
+
+              <button
+                type="button"
+                onClick={() => stepLightbox(1)}
+                aria-label="Imagen siguiente"
+                className="absolute right-2 sm:right-4 z-20 p-3 border border-[#EAE6DF]/20 bg-[#0B0C0B]/70 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+              >
+                <ChevronRight className="w-5 h-5" strokeWidth={1.5} />
+              </button>
+            </div>
+
+            {/* Bottom Caption */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#EAE6DF]/12 pt-4">
+              <div>
+                <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#EAE6DF]">
+                  {currentLightboxItem.title}
+                </h3>
+                <p className="mt-1 text-sm text-[#9D988F] font-light max-w-2xl">
+                  {currentLightboxItem.description}
+                </p>
+              </div>
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[#9D988F] uppercase shrink-0">
+                Villas Ostolaza · Donostia–San Sebastián
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

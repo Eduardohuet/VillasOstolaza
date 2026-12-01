@@ -1,0 +1,8 @@
+{
+  "name": "Villas Ostolaza — Arquitectura en Igueldo",
+  "description": "Showcase arquitectónico interactivo de Villas Ostolaza (Paseo de Igueldo 84, Donostia-San Sebastián). Proyecto de Rocalisa Homes con experiencia web por tocao Grupo Creativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

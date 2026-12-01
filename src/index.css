@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B0C0B;
+  --color-charcoal: #141614;
+  --color-limestone: #EAE6DF;
+  --color-bronze: #B89B72;
+  --color-bamboo: #4E6352;
+  --color-stone-muted: #9D988F;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B0C0B;
+    color: #EAE6DF;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #0B0C0B;
+    color: #EAE6DF;
+  }
+
+  /* Optical compensation for light typography on dark surfaces */
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0C0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 155, 114, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 155, 114, 0.55);
+}
+
+/* Fine architectural hairline grid background utility */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(234, 230, 223, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 230, 223, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.arch-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(184, 155, 114, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 155, 114, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom cursor hiding native pointer only on desktop fine pointers when active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [data-cursor] {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
