@@ -7,6 +7,7 @@ interface ArchitecturalImageProps {
   imgClassName?: string;
   priority?: boolean;
   objectPosition?: string;
+  fit?: 'cover' | 'contain';
 }
 
 export function ArchitecturalImage({
@@ -15,6 +16,7 @@ export function ArchitecturalImage({
   imgClassName = '',
   priority = false,
   objectPosition,
+  fit = 'cover',
 }: ArchitecturalImageProps) {
   const [tier, setTier] = useState<'primary' | 'fallback' | 'plate'>('primary');
   const [loaded, setLoaded] = useState(false);
@@ -85,7 +87,9 @@ export function ArchitecturalImage({
         onLoad={() => setLoaded(true)}
         onError={handleError}
         style={{ objectPosition: resolvedPosition }}
-        className={`w-full h-full object-cover transition-opacity duration-500 ${
+        className={`w-full h-full ${
+          fit === 'contain' ? 'object-contain' : 'object-cover'
+        } transition-opacity duration-500 ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
       />

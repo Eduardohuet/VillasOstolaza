@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion, useInView, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, X, Check } from 'lucide-react';
-import { PROMOTION_METRICS, type MetricItem } from '../data/projectData';
+import { ArrowUpRight, X, Check, MapPin } from 'lucide-react';
+import {
+  PROMOTION_METRICS,
+  PROJECT_COORDS_DECIMAL,
+  PROJECT_COORDS_DMS,
+  PROJECT_MAPS_URL,
+  type MetricItem,
+} from '../data/projectData';
 
 function AnimatedCounter({ item }: { item: MetricItem }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,15 +42,15 @@ function AnimatedCounter({ item }: { item: MetricItem }) {
   return (
     <div
       ref={ref}
-      className="py-8 sm:py-10 flex flex-col justify-between border-t border-[#EAE6DF]/15"
+      className="py-8 sm:py-10 flex flex-col justify-between border-t border-[var(--border-subtle)]"
     >
-      <p className="font-serif text-[clamp(2.8rem,5vw,4.6rem)] font-light text-[#EAE6DF] leading-none tabular-nums">
+      <p className="font-serif text-[clamp(2.8rem,5vw,4.6rem)] font-light text-[var(--text-primary)] leading-none tabular-nums">
         {display}
-        <span className="text-[#B89B72] text-[0.55em] font-mono ml-1">{item.suffix}</span>
+        <span className="text-[var(--accent)] text-[0.55em] font-mono ml-1">{item.suffix}</span>
       </p>
       <div className="mt-5">
-        <p className="text-sm sm:text-base text-[#EAE6DF] font-normal">{item.label}</p>
-        <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-[#9D988F]">
+        <p className="text-sm sm:text-base text-[var(--text-primary)] font-normal">{item.label}</p>
+        <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-[var(--text-muted)]">
           {item.detail}
         </p>
       </div>
@@ -114,20 +120,20 @@ export function MetricsAndFooter() {
       {/* 7A. PROMOTION SUCCESS METRICS */}
       <section
         id="metricas"
-        className="relative w-full bg-[#0B0C0B] border-t border-[#EAE6DF]/10 py-24 sm:py-32 px-6 sm:px-12"
+        className="relative w-full bg-[var(--bg-primary)] border-t border-[var(--border-subtle)] py-24 sm:py-32 px-6 sm:px-12 transition-colors duration-300"
         aria-label="Métricas de la Promoción"
       >
         <div className="max-w-[1440px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.22em] text-[#B89B72] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.22em] text-[var(--accent)] uppercase">
                 07 · Cifras de la Promoción
               </p>
-              <h2 className="mt-3 font-serif text-[clamp(2.2rem,4.5vw,4rem)] font-light text-[#EAE6DF] leading-[1.04]">
+              <h2 className="mt-3 font-serif text-[clamp(2.2rem,4.5vw,4rem)] font-light text-[var(--text-primary)] leading-[1.04]">
                 Solidez Inmobiliaria en Igueldo
               </h2>
             </div>
-            <p className="max-w-md text-sm text-[#9D988F] font-light leading-relaxed">
+            <p className="max-w-md text-sm text-[var(--text-muted)] font-light leading-relaxed">
               Villas Ostolaza representa el equilibrio entre singularidad arquitectónica, ubicación
               irrepetible y ejecución financiera rigurosa desarrollada por Rocalisa Homes.
             </p>
@@ -142,15 +148,18 @@ export function MetricsAndFooter() {
       </section>
 
       {/* 7B. SHOWCASE FOOTER & TOCAO GRUPO CREATIVO CTA */}
-      <footer className="relative w-full bg-[#141614] border-t border-[#EAE6DF]/12 pt-20 pb-12 px-6 sm:px-12">
+      <footer
+        id="contacto"
+        className="relative w-full bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] pt-20 pb-12 px-6 sm:px-12 transition-colors duration-300"
+      >
         <div className="max-w-[1440px] mx-auto">
           {/* Showcase Callout for Real Estate Developers */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-[#EAE6DF]/12 pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-[var(--border-subtle)] pb-16">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] tracking-[0.22em] text-[#B89B72] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.22em] text-[var(--accent)] uppercase">
                 Showcase Interactivo de Arquitectura
               </p>
-              <h2 className="mt-4 font-serif text-[clamp(2rem,4.2vw,3.8rem)] font-light text-[#EAE6DF] leading-[1.06]">
+              <h2 className="mt-4 font-serif text-[clamp(2rem,4.2vw,3.8rem)] font-light text-[var(--text-primary)] leading-[1.06]">
                 ¿Promueves arquitectura singular? Convierte tu proyecto en una experiencia
                 memorable.
               </h2>
@@ -161,7 +170,7 @@ export function MetricsAndFooter() {
                 type="button"
                 onClick={() => setModalOpen(true)}
                 data-cursor="EXPLORAR"
-                className="group inline-flex items-center gap-3 px-7 py-4 bg-[#EAE6DF] hover:bg-[#B89B72] text-[#0B0C0B] font-mono text-xs tracking-[0.16em] uppercase transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89B72]"
+                className="group inline-flex items-center gap-3 px-6 sm:px-7 py-4 bg-[var(--text-primary)] hover:bg-[var(--accent)] text-[var(--bg-primary)] hover:text-[var(--accent-contrast)] font-mono text-[11px] sm:text-xs tracking-[0.16em] uppercase transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <span>Solicitar una web así para tu promoción</span>
                 <ArrowUpRight
@@ -169,17 +178,17 @@ export function MetricsAndFooter() {
                   strokeWidth={1.7}
                 />
               </button>
-              <p className="font-mono text-[11px] tracking-[0.14em] text-[#9D988F] lg:text-right">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-[var(--text-muted)] lg:text-right">
                 Experiencia Web &amp; Visualización 3D por{' '}
-                <span className="text-[#EAE6DF]">tocao Grupo Creativo</span>
+                <span className="text-[var(--text-primary)]">tocao Grupo Creativo</span>
               </p>
             </div>
           </div>
 
           {/* Quiet Architectural Footer Columns */}
-          <div className="pt-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-xs text-[#9D988F]">
+          <div className="pt-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-xs text-[var(--text-muted)]">
             <div>
-              <p className="font-serif text-xl tracking-[0.18em] text-[#EAE6DF] uppercase">
+              <p className="font-serif text-xl tracking-[0.18em] text-[var(--text-primary)] uppercase">
                 Villas Ostolaza
               </p>
               <p className="mt-2 font-light leading-relaxed">
@@ -190,12 +199,23 @@ export function MetricsAndFooter() {
             </div>
 
             <div className="font-mono text-[11px] tracking-[0.14em] uppercase space-y-2 md:text-center">
-              <p className="text-[#EAE6DF]/80">43°18&apos;58&quot;N · 2°00&apos;32&quot;W</p>
+              <a
+                href={PROJECT_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Abrir ubicación exacta en Google Maps"
+                className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors tabular-nums"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.6} />
+                <span>{PROJECT_COORDS_DECIMAL}</span>
+                <ArrowUpRight className="w-3 h-3 opacity-70" strokeWidth={1.6} />
+              </a>
+              <p className="text-[10px] tabular-nums">{PROJECT_COORDS_DMS}</p>
               <p>Cota +42m Cubierta · 0m Garaje</p>
             </div>
 
             <div className="md:text-right space-y-2">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-[#EAE6DF]/85 uppercase">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-[var(--text-primary)] uppercase">
                 tocao Grupo Creativo
               </p>
               <p className="font-light">
@@ -227,52 +247,52 @@ export function MetricsAndFooter() {
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl bg-[#141614] border border-[#EAE6DF]/20 p-6 sm:p-10 my-auto"
+              className="relative w-full max-w-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] p-6 sm:p-10 my-auto shadow-2xl"
             >
               <button
                 type="button"
                 onClick={resetAndClose}
                 aria-label="Cerrar formulario"
-                className="absolute top-5 right-5 p-2 border border-[#EAE6DF]/15 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                className="absolute top-5 right-5 p-2 border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
 
               {submitted ? (
                 <div className="py-10 text-center">
-                  <div className="w-12 h-12 mx-auto border border-[#B89B72] text-[#B89B72] flex items-center justify-center">
+                  <div className="w-12 h-12 mx-auto border border-[var(--accent)] text-[var(--accent)] flex items-center justify-center">
                     <Check className="w-5 h-5" strokeWidth={1.6} />
                   </div>
-                  <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-[#B89B72] uppercase">
+                  <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-[var(--accent)] uppercase">
                     Solicitud Recibida
                   </p>
-                  <h3 className="mt-2 font-serif text-3xl font-light text-[#EAE6DF]">
+                  <h3 className="mt-2 font-serif text-3xl font-light text-[var(--text-primary)]">
                     Gracias, {form.name}
                   </h3>
-                  <p className="mt-3 text-sm text-[#9D988F] font-light max-w-md mx-auto leading-relaxed">
+                  <p className="mt-3 text-sm text-[var(--text-muted)] font-light max-w-md mx-auto leading-relaxed">
                     El equipo de dirección creativa de tocao Grupo Creativo revisará los detalles de
                     tu promoción y contactará contigo en menos de 24 horas laborables.
                   </p>
                   <button
                     type="button"
                     onClick={resetAndClose}
-                    className="mt-8 px-6 py-3 border border-[#EAE6DF]/25 hover:border-[#B89B72] text-[#EAE6DF] font-mono text-xs tracking-[0.16em] uppercase transition-colors"
+                    className="mt-8 px-6 py-3 border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text-primary)] font-mono text-xs tracking-[0.16em] uppercase transition-colors"
                   >
                     Volver a Villas Ostolaza
                   </button>
                 </div>
               ) : (
                 <>
-                  <p className="font-mono text-[10px] tracking-[0.22em] text-[#B89B72] uppercase">
+                  <p className="font-mono text-[10px] tracking-[0.22em] text-[var(--accent)] uppercase">
                     tocao Grupo Creativo · Real Estate Digital
                   </p>
                   <h3
                     id="inquiry-modal-title"
-                    className="mt-2 font-serif text-3xl font-light text-[#EAE6DF] leading-tight"
+                    className="mt-2 font-serif text-3xl font-light text-[var(--text-primary)] leading-tight"
                   >
                     Solicitar una web así para tu promoción
                   </h3>
-                  <p className="mt-2 text-sm text-[#9D988F] font-light">
+                  <p className="mt-2 text-sm text-[var(--text-muted)] font-light">
                     Diseñamos lanzamientos digitales, visualización 3D y maquetas interactivas para
                     promotoras y estudios de arquitectura.
                   </p>
@@ -282,7 +302,7 @@ export function MetricsAndFooter() {
                       <div>
                         <label
                           htmlFor="inq-name"
-                          className="block font-mono text-[10px] tracking-[0.16em] text-[#9D988F] uppercase mb-1.5"
+                          className="block font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase mb-1.5"
                         >
                           Nombre completo *
                         </label>
@@ -293,13 +313,13 @@ export function MetricsAndFooter() {
                           value={form.name}
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
                           placeholder="Elena Etxebarria"
-                          className="w-full px-3.5 py-2.5 bg-[#0B0C0B] border border-[#EAE6DF]/18 focus:border-[#B89B72] text-sm text-[#EAE6DF] placeholder:text-[#9D988F]/50 focus:outline-none transition-colors"
+                          className="w-full px-3.5 py-2.5 bg-[var(--bg-primary)] border border-[var(--border-strong)] focus:border-[var(--accent)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/55 focus:outline-none transition-colors"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="inq-company"
-                          className="block font-mono text-[10px] tracking-[0.16em] text-[#9D988F] uppercase mb-1.5"
+                          className="block font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase mb-1.5"
                         >
                           Promotora / Estudio
                         </label>
@@ -309,7 +329,7 @@ export function MetricsAndFooter() {
                           value={form.company}
                           onChange={(e) => setForm({ ...form, company: e.target.value })}
                           placeholder="Rocalisa Homes"
-                          className="w-full px-3.5 py-2.5 bg-[#0B0C0B] border border-[#EAE6DF]/18 focus:border-[#B89B72] text-sm text-[#EAE6DF] placeholder:text-[#9D988F]/50 focus:outline-none transition-colors"
+                          className="w-full px-3.5 py-2.5 bg-[var(--bg-primary)] border border-[var(--border-strong)] focus:border-[var(--accent)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/55 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -318,7 +338,7 @@ export function MetricsAndFooter() {
                       <div>
                         <label
                           htmlFor="inq-email"
-                          className="block font-mono text-[10px] tracking-[0.16em] text-[#9D988F] uppercase mb-1.5"
+                          className="block font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase mb-1.5"
                         >
                           Correo electrónico *
                         </label>
@@ -329,13 +349,13 @@ export function MetricsAndFooter() {
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="contacto@promotora.es"
-                          className="w-full px-3.5 py-2.5 bg-[#0B0C0B] border border-[#EAE6DF]/18 focus:border-[#B89B72] text-sm text-[#EAE6DF] placeholder:text-[#9D988F]/50 focus:outline-none transition-colors"
+                          className="w-full px-3.5 py-2.5 bg-[var(--bg-primary)] border border-[var(--border-strong)] focus:border-[var(--accent)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/55 focus:outline-none transition-colors"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="inq-phone"
-                          className="block font-mono text-[10px] tracking-[0.16em] text-[#9D988F] uppercase mb-1.5"
+                          className="block font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase mb-1.5"
                         >
                           Teléfono
                         </label>
@@ -345,7 +365,7 @@ export function MetricsAndFooter() {
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="+34 600 000 000"
-                          className="w-full px-3.5 py-2.5 bg-[#0B0C0B] border border-[#EAE6DF]/18 focus:border-[#B89B72] text-sm text-[#EAE6DF] placeholder:text-[#9D988F]/50 focus:outline-none transition-colors"
+                          className="w-full px-3.5 py-2.5 bg-[var(--bg-primary)] border border-[var(--border-strong)] focus:border-[var(--accent)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/55 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -353,7 +373,7 @@ export function MetricsAndFooter() {
                     <div>
                       <label
                         htmlFor="inq-type"
-                        className="block font-mono text-[10px] tracking-[0.16em] text-[#9D988F] uppercase mb-1.5"
+                        className="block font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase mb-1.5"
                       >
                         Tipología del proyecto
                       </label>
@@ -361,7 +381,7 @@ export function MetricsAndFooter() {
                         id="inq-type"
                         value={form.projectType}
                         onChange={(e) => setForm({ ...form, projectType: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-[#0B0C0B] border border-[#EAE6DF]/18 focus:border-[#B89B72] text-sm text-[#EAE6DF] focus:outline-none transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-[var(--bg-primary)] border border-[var(--border-strong)] focus:border-[var(--accent)] text-sm text-[var(--text-primary)] focus:outline-none transition-colors"
                       >
                         <option value="Promoción Residencial de Lujo">
                           Promoción Residencial de Lujo
@@ -381,7 +401,7 @@ export function MetricsAndFooter() {
                     <div>
                       <label
                         htmlFor="inq-msg"
-                        className="block font-mono text-[10px] tracking-[0.16em] text-[#9D988F] uppercase mb-1.5"
+                        className="block font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase mb-1.5"
                       >
                         Detalles de la promoción
                       </label>
@@ -391,12 +411,12 @@ export function MetricsAndFooter() {
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         placeholder="Ubicación, número de unidades, fecha estimada de lanzamiento comercial..."
-                        className="w-full px-3.5 py-2.5 bg-[#0B0C0B] border border-[#EAE6DF]/18 focus:border-[#B89B72] text-sm text-[#EAE6DF] placeholder:text-[#9D988F]/50 focus:outline-none transition-colors resize-none"
+                        className="w-full px-3.5 py-2.5 bg-[var(--bg-primary)] border border-[var(--border-strong)] focus:border-[var(--accent)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/55 focus:outline-none transition-colors resize-none"
                       />
                     </div>
 
                     {error && (
-                      <p role="alert" className="text-xs text-[#E5A07D] font-mono">
+                      <p role="alert" className="text-xs text-[#C85A3A] font-mono">
                         {error}
                       </p>
                     )}
@@ -405,13 +425,13 @@ export function MetricsAndFooter() {
                       <button
                         type="button"
                         onClick={resetAndClose}
-                        className="px-4 py-2.5 border border-[#EAE6DF]/15 text-xs font-mono uppercase tracking-[0.14em] text-[#9D988F] hover:text-[#EAE6DF] transition-colors"
+                        className="px-4 py-2.5 border border-[var(--border-subtle)] text-xs font-mono uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
                       >
                         Cancelar
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2.5 bg-[#B89B72] hover:bg-[#EAE6DF] text-[#0B0C0B] font-mono text-xs tracking-[0.16em] uppercase transition-colors"
+                        className="px-6 py-2.5 bg-[var(--accent)] hover:bg-[var(--text-primary)] text-[var(--accent-contrast)] hover:text-[var(--bg-primary)] font-mono text-xs tracking-[0.16em] uppercase transition-colors"
                       >
                         Enviar solicitud
                       </button>

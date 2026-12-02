@@ -13,21 +13,74 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ==========================================================================
+   SEMANTIC DESIGN TOKENS — DARK (OBSIDIANA) & LIGHT (PIEDRA CALIZA & GALERÍA)
+   ========================================================================== */
+:root,
+:root[data-theme="dark"] {
+  --bg-primary: #0B0C0B;
+  --bg-surface: #141614;
+  --bg-elevated: #0E100E;
+  --text-primary: #EAE6DF;
+  --text-muted: #9D988F;
+  --accent: #B89B72;
+  --accent-contrast: #0B0C0B;
+  --border-subtle: rgba(234, 230, 223, 0.12);
+  --border-strong: rgba(234, 230, 223, 0.24);
+  --glass-bg: rgba(11, 12, 11, 0.84);
+  --grid-line: rgba(234, 230, 223, 0.04);
+  --grid-accent: rgba(184, 155, 114, 0.06);
+}
+
+:root[data-theme="light"] {
+  --bg-primary: #F4F1EA;       /* Piedra Caliza cálida */
+  --bg-surface: #FAF8F4;       /* Alabastro */
+  --bg-elevated: #EDE9DF;      /* Caliza suave elevada */
+  --text-primary: #161715;     /* Obsidiana */
+  --text-muted: #5C5A55;       /* Gris Piedra */
+  --accent: #9A7B4F;           /* Bronce Oscuro */
+  --accent-contrast: #FAF8F4;
+  --border-subtle: rgba(22, 23, 21, 0.12);
+  --border-strong: rgba(22, 23, 21, 0.24);
+  --glass-bg: rgba(244, 241, 234, 0.88);
+  --grid-line: rgba(22, 23, 21, 0.055);
+  --grid-accent: rgba(154, 123, 79, 0.08);
+}
+
+/* View Transitions API radial theme sweep */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Graceful fallback if View Transitions API is unsupported */
+html.theme-transition-fallback,
+html.theme-transition-fallback *,
+html.theme-transition-fallback *::before,
+html.theme-transition-fallback *::after {
+  transition: background-color 0.4s ease, color 0.35s ease, border-color 0.35s ease !important;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0B0C0B;
-    color: #EAE6DF;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     font-family: var(--font-sans);
   }
 
   body {
     overflow-x: clip;
-    background-color: #0B0C0B;
-    color: #EAE6DF;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
   }
 
-  /* Optical compensation for light typography on dark surfaces */
+  /* Optical compensation for light typography */
   h1, h2, h3, h4 {
     text-wrap: balance;
   }
@@ -39,34 +92,34 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0C0B;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(184, 155, 114, 0.28);
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(184, 155, 114, 0.55);
+  background: color-mix(in srgb, var(--accent) 62%, transparent);
 }
 
 /* Fine architectural hairline grid background utility */
 .arch-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(234, 230, 223, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(234, 230, 223, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .arch-grid-fine {
   background-image:
-    linear-gradient(to right, rgba(184, 155, 114, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(184, 155, 114, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-accent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-accent) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-/* Custom cursor hiding native pointer only on desktop fine pointers when active */
-@media (pointer: fine) {
+/* Custom cursor hiding native pointer strictly on desktop hover+fine devices */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
   body.has-custom-cursor,
   body.has-custom-cursor a,
   body.has-custom-cursor button,
@@ -79,4 +132,121 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ==========================================================================
+   CAD INLINE SVG VIEWER — EDITORIAL LUXURY vs ORIGINAL CAD (DARK & LIGHT)
+   ========================================================================== */
+.cad-svg-scope {
+  /* Dark Editorial Luxury Palette (Default) */
+  --cad-wall: #EAE6DF;         /* Piedra Caliza */
+  --cad-accent: #B89B72;       /* Bronce Roble */
+  --cad-crimson: #C9AD84;
+  --cad-green: #6D8A73;        /* Verde Bambú Igueldo */
+  --cad-garden: rgba(78, 99, 82, 0.58);
+  --cad-fixture: #D3BC96;
+  --cad-pool: #6C9A9E;
+  --cad-purple: #9D988F;
+  --cad-detail: #8F8A80;
+  --cad-hatch: rgba(234, 230, 223, 0.24);
+  --cad-muted: #A9A399;
+  --cad-white-fill: rgba(234, 230, 223, 0.06);
+  --cad-text-default: #9D988F;
+}
+
+.cad-svg-scope[data-cad-mode="original"] {
+  --cad-wall: #FFFFFF;
+  --cad-accent: #FF3B30;
+  --cad-crimson: #FF2D55;
+  --cad-green: #66B32E;
+  --cad-garden: #707F3E;
+  --cad-fixture: #F3E600;
+  --cad-pool: #5AC8FA;
+  --cad-purple: #AF52DE;
+  --cad-detail: #9A9A9E;
+  --cad-hatch: #6E6E73;
+  --cad-muted: #C0C0BF;
+  --cad-white-fill: rgba(255, 255, 255, 0.14);
+  --cad-text-default: #EAE6DF;
+}
+
+/* Light Mode ("Piedra Caliza & Galería") CAD SVG Adaptation */
+:root[data-theme="light"] .cad-svg-scope {
+  --cad-wall: #181917;         /* Carbón arquitectónico */
+  --cad-accent: #9A7B4F;       /* Bronce Oscuro */
+  --cad-crimson: #85663C;
+  --cad-green: #4E6352;
+  --cad-garden: rgba(78, 99, 82, 0.42);
+  --cad-fixture: #8F7248;
+  --cad-pool: #3F7B82;
+  --cad-purple: #6A6760;
+  --cad-detail: #6C6962;
+  --cad-hatch: rgba(22, 23, 21, 0.18);
+  --cad-muted: #7C7870;
+  --cad-white-fill: rgba(22, 23, 21, 0.045);
+  --cad-text-default: #5C5A55;
+}
+
+:root[data-theme="light"] .cad-svg-scope[data-cad-mode="original"] {
+  --cad-wall: #181917;
+  --cad-accent: #D92622;
+  --cad-crimson: #C01038;
+  --cad-green: #468C1C;
+  --cad-garden: #5C6B2F;
+  --cad-fixture: #B59800;
+  --cad-pool: #1F7EB8;
+  --cad-purple: #7A4795;
+  --cad-detail: #6E6E73;
+  --cad-hatch: #8A8A8E;
+  --cad-muted: #7D7D82;
+  --cad-white-fill: rgba(22, 23, 21, 0.05);
+  --cad-text-default: #161715;
+}
+
+.cad-svg-scope svg.cad-inline-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Strip pure black CAD sheet background rectangles */
+.cad-svg-scope rect[fill="#000"],
+.cad-svg-scope rect[fill="#000000"],
+.cad-svg-scope rect[fill="black"] {
+  fill: transparent !important;
+}
+
+/* Constant ultra-crisp non-scaling architectural strokes even at 400% zoom */
+.cad-svg-scope path,
+.cad-svg-scope line,
+.cad-svg-scope polyline,
+.cad-svg-scope polygon,
+.cad-svg-scope rect,
+.cad-svg-scope circle,
+.cad-svg-scope ellipse {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.9px;
+}
+
+/* Protect tiny 1x1 CAD pattern hatch tiles so they stay razor-fine instead of solid */
+.cad-svg-scope pattern path,
+.cad-svg-scope pattern line,
+.cad-svg-scope pattern rect {
+  vector-effect: none !important;
+  stroke-width: 0.08px !important;
+}
+
+.cad-svg-scope text {
+  fill: var(--cad-text-default);
+  user-select: none;
+  transition: fill 0.25s ease;
+}
+
+.cad-svg-scope path,
+.cad-svg-scope line,
+.cad-svg-scope polyline,
+.cad-svg-scope polygon,
+.cad-svg-scope circle {
+  transition: stroke 0.25s ease;
 }

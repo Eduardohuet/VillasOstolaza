@@ -1,3 +1,9 @@
+export type RenderCategory = 'exteriores' | 'interiores' | 'suites' | 'entorno';
+
+export const PROJECT_COORDS_DECIMAL = '43.314459, -2.010574';
+export const PROJECT_COORDS_DMS = '43°18\'52"N · 2°00\'38"W';
+export const PROJECT_MAPS_URL = 'https://maps.google.com/?q=43.314459,-2.010574';
+
 export interface RenderAsset {
   id: string;
   src: string;
@@ -7,134 +13,201 @@ export interface RenderAsset {
   space: string;
   elevation: string;
   description: string;
-  aspect?: 'landscape' | 'portrait' | 'wide';
+  category: RenderCategory;
+  aspect?: 'landscape' | 'portrait' | 'wide' | 'square';
 }
 
-// Local high-resolution renders attached to the workspace used as seamless fallbacks
-// whenever /public/renders/*.jpg has not been uploaded yet.
-const UPLOADED_DRON1 = '/assets/aistudio/Dron1-scaled_a94b6a68.webp';
-const UPLOADED_DRON2 = '/assets/aistudio/Dron2-scaled_80117356.webp';
-const UPLOADED_SALON4 = '/assets/aistudio/Salon4-scaled_17a5d5b7.webp';
-
 export const RENDERS: Record<string, RenderAsset> = {
+  portada: {
+    id: 'portada',
+    src: '/assets/aistudio/portada_6a7865c5.webp',
+    fallbackSrc: '/assets/aistudio/Dron2-scaled_80117356.webp',
+    title: 'Perspectiva desde la Ladera Verde',
+    space: 'Portada Arquitectónica · Igueldo 84',
+    elevation: '+14.0 m',
+    description:
+      'Alzado ascendente entre la vegetación autóctona de Igueldo revelando el contraste entre el zócalo de mampostería y los volúmenes puros de piedra y madera.',
+    category: 'exteriores',
+    aspect: 'square',
+  },
   dron1: {
     id: 'dron1',
-    src: '/renders/Dron1-scaled.jpg',
-    fallbackSrc: UPLOADED_DRON1,
-    fallbackPosition: '50% 50%',
+    src: '/assets/aistudio/Dron1-scaled_a94b6a68.webp',
+    fallbackSrc: '/assets/aistudio/Dron2-scaled_80117356.webp',
     title: 'Conjunto Aéreo en Ladera',
     space: 'Implantación & Soláriums',
     elevation: '+42.0 m',
     description:
       'Vista aérea de las dos villas gemelas integradas en la pendiente verde de Igueldo, con cubiertas solárium, piscinas infinity y pabellón pérgola.',
+    category: 'exteriores',
     aspect: 'wide',
   },
   dron2: {
     id: 'dron2',
-    src: '/renders/Dron2-scaled.jpg',
-    fallbackSrc: UPLOADED_DRON2,
-    fallbackPosition: '50% 45%',
+    src: '/assets/aistudio/Dron2-scaled_80117356.webp',
+    fallbackSrc: '/assets/aistudio/Dron1-scaled_a94b6a68.webp',
     title: 'Alzado Frontal Arquitectónico',
     space: 'Fachada Sur & Basamento',
     elevation: '+18.0 m',
     description:
       'Basamento masivo de mampostería de piedra natural coronado por piscinas de frente acristalado y volúmenes superiores en piedra gris y madera oscura.',
+    category: 'exteriores',
+    aspect: 'wide',
+  },
+  rooftop1: {
+    id: 'rooftop1',
+    src: '/assets/aistudio/Rooftop-scaled_e0630d27.webp',
+    fallbackSrc: '/assets/aistudio/Dron1-scaled_a94b6a68.webp',
+    title: 'Solárium Cubierta & Zona Chill-Out',
+    space: 'Cubierta Solárium · N+4',
+    elevation: '+18.0 m',
+    description:
+      'Terraza superior rodeada por las copas del bosque de Igueldo con camas balinesas, salón exterior, barra de diseño y lucernario central en tono óxido.',
+    category: 'exteriores',
+    aspect: 'wide',
+  },
+  rooftop2: {
+    id: 'rooftop2',
+    src: '/assets/aistudio/Rooftop2-scaled_55efec8b.webp',
+    fallbackSrc: '/assets/aistudio/Rooftop-scaled_e0630d27.webp',
+    title: 'Mirador Panorámico a Donostia',
+    space: 'Cubierta Solárium · Horizonte Bahía',
+    elevation: '+18.0 m',
+    description:
+      'Perspectiva abierta desde la cubierta solárium contemplando el skyline de Donostia–San Sebastián y los montes guipuzcoanos tras barandillas de vidrio.',
+    category: 'exteriores',
     aspect: 'wide',
   },
   piscina2: {
     id: 'piscina2',
-    src: '/renders/Piscina2-scaled.jpg',
-    fallbackSrc: UPLOADED_DRON1,
-    fallbackPosition: '28% 64%',
+    src: '/assets/aistudio/Piscina2-scaled_65f4f6eb.webp',
+    fallbackSrc: '/assets/aistudio/Dron1-scaled_a94b6a68.webp',
     title: 'Terraza & Piscina Desbordante',
-    space: 'Plataforma Exterior',
+    space: 'Plataforma Exterior · Planta Noble',
     elevation: '+12.0 m',
     description:
-      'Terraza principal con piscina infinity suspendida sobre la ladera, zona de solárium y conexión directa acristalada hacia el patio interior.',
+      'Terraza principal con piscina infinity suspendida sobre la ladera, zona de tumbonas, comedor bajo porche y rincón acristalado hacia el patio interior de bambú.',
+    category: 'exteriores',
     aspect: 'landscape',
   },
   cocina1: {
     id: 'cocina1',
-    src: '/renders/Cocina1-scaled.jpg',
-    fallbackSrc: UPLOADED_SALON4,
-    fallbackPosition: '22% 58%',
-    title: 'Cocina de Autor & Salón',
-    space: 'Planta Noble',
+    src: '/assets/aistudio/Cocina1-scaled_9969765d.webp',
+    fallbackSrc: '/assets/aistudio/Salon3-scaled_6f47ea2a.webp',
+    title: 'Cocina de Autor en Mármol Verde',
+    space: 'Planta Noble · Isla Acanalada',
     elevation: '+9.0 m',
     description:
-      'Mármol veteado, isla escultórica, carpintería cálida de roble, pavimento en espiga y apertura panorámica de suelo a techo hacia el bosque.',
+      'Mármol verde veteado, isla acanalada con taburetes de roble, carpintería cálida a medida, pavimento en espiga y apertura panorámica hacia el jardín.',
+    category: 'interiores',
     aspect: 'landscape',
+  },
+  salon1: {
+    id: 'salon1',
+    src: '/assets/aistudio/Salon1-scaled_cdb13f05.webp',
+    fallbackSrc: '/assets/aistudio/Salon4-scaled_17a5d5b7.webp',
+    title: 'Comedor Panorámico & Patio de Bambú',
+    space: 'Planta Noble · Vistas a Donostia',
+    elevation: '+9.0 m',
+    description:
+      'Zona de comedor suspendida frente al horizonte de la ciudad, enmarcada por el atrio acristalado de bambú y la isla de piedra natural.',
+    category: 'interiores',
+    aspect: 'wide',
+  },
+  salon3: {
+    id: 'salon3',
+    src: '/assets/aistudio/Salon3-scaled_6f47ea2a.webp',
+    fallbackSrc: '/assets/aistudio/Cocina1-scaled_9969765d.webp',
+    title: 'Cocina Abierta & Salón de Doble Altura',
+    space: 'Planta Noble · Chimenea & Bosque',
+    elevation: '+9.0 m',
+    description:
+      'Continuidad espacial entre la isla de mármol y el estar de doble altura con chimenea arquitectónica, revestimiento mineral y grandes paños al jardín.',
+    category: 'interiores',
+    aspect: 'landscape',
+  },
+  salon4: {
+    id: 'salon4',
+    src: '/assets/aistudio/Salon4-scaled_17a5d5b7.webp',
+    fallbackSrc: '/assets/aistudio/Salon1-scaled_cdb13f05.webp',
+    title: 'Salón Principal & Escalera Escultórica',
+    space: 'Planta Noble · Estar & Atrio',
+    elevation: '+9.0 m',
+    description:
+      'Salón bañado en luz natural con ventanales correderos hacia el bosque de Igueldo, mesa de centro en mármol y escalera iluminada junto al patio de bambú.',
+    category: 'interiores',
+    aspect: 'wide',
   },
   dormitorio1: {
     id: 'dormitorio1',
-    src: '/renders/Dormitorio1-scaled.jpg',
-    fallbackSrc: UPLOADED_SALON4,
-    fallbackPosition: '76% 52%',
+    src: '/assets/aistudio/Dormitorio1-scaled_6a49cfec.webp',
+    fallbackSrc: '/assets/aistudio/Dormitorio2-scaled_07bc355a.webp',
     title: 'Suite Principal Panorámica',
     space: 'Planta Primera · Dormitorio 01',
     elevation: '+15.0 m',
     description:
-      'Suite principal orientada al horizonte de Donostia con ventanales de gran formato, tonos arena serenos y ebanistería a medida.',
-    aspect: 'portrait',
+      'Suite principal orientada al horizonte de Donostia con ventanal panorámico, cabecero acanalado retroiluminado, tonos arena serenos y roble en espiga.',
+    category: 'suites',
+    aspect: 'landscape',
   },
   dormitorio2: {
     id: 'dormitorio2',
-    src: '/renders/Dormitorio2-scaled.jpg',
-    fallbackSrc: UPLOADED_SALON4,
-    fallbackPosition: '48% 52%',
+    src: '/assets/aistudio/Dormitorio2-scaled_07bc355a.webp',
+    fallbackSrc: '/assets/aistudio/Dormitorio1-scaled_6a49cfec.webp',
     title: 'Suite del Patio de Bambú',
     space: 'Planta Jardín · Dormitorio 02',
     elevation: '+6.0 m',
     description:
-      'Dormitorio sereno con lavabo suspendido y vista directa al pulmón interior acristalado de bambú y luz natural cenital.',
-    aspect: 'portrait',
+      'Dormitorio sereno con lavabo suspendido en piedra y madera, ventanal hacia las palmeras exteriores y vista directa al patio interior acristalado de bambú.',
+    category: 'suites',
+    aspect: 'landscape',
   },
   gym1: {
     id: 'gym1',
-    src: '/renders/Gym1-scaled.jpg',
-    fallbackSrc: UPLOADED_SALON4,
-    fallbackPosition: '50% 42%',
+    src: '/assets/aistudio/Gym1-scaled_ff6827a7.webp',
+    fallbackSrc: '/assets/aistudio/Dormitorio2-scaled_07bc355a.webp',
     title: 'Gimnasio & Wellness Privado',
     space: 'Planta Semisótano · Patio Central',
     elevation: '+6.0 m',
     description:
-      'Espacio de entrenamiento y bienestar articulado en torno al jardín vertical interior de bambú bañado por un lucernario arquitectónico.',
+      'Espacio de entrenamiento y bienestar revestido en madera acanalada y articulado en torno al jardín interior de bambú bañado por luz natural cenital.',
+    category: 'suites',
     aspect: 'landscape',
   },
   garaje: {
     id: 'garaje',
-    src: '/renders/Garaje-scaled.jpg',
-    fallbackSrc: UPLOADED_DRON2,
-    fallbackPosition: '52% 88%',
+    src: '/assets/aistudio/Garaje-scaled_a4fae49e.webp',
+    fallbackSrc: '/assets/aistudio/Dron2-scaled_80117356.webp',
     title: 'Garaje Subterráneo Boutique',
-    space: 'Nivel Acceso Rodado',
+    space: 'Nivel Acceso Rodado · Sótano',
     elevation: '+0.0 m',
     description:
-      'Acceso privado excavado bajo el muro de piedra con estética de galería, revestimientos en madera oscura e iluminación lineal vertical.',
+      'Acceso privado excavado bajo el muro de piedra con estética de galería, techos y paredes de madera oscura e iluminación LED lineal vertical.',
+    category: 'entorno',
     aspect: 'wide',
   },
   barbacoa1: {
     id: 'barbacoa1',
-    src: '/renders/Barbacoa1-scaled.jpg',
-    fallbackSrc: UPLOADED_DRON1,
-    fallbackPosition: '90% 48%',
+    src: '/assets/aistudio/Barbacoa1-scaled_4f2c2f0f.webp',
+    fallbackSrc: '/assets/aistudio/Barbacoa2-scaled_50d9fe35.webp',
     title: 'Pabellón Exterior & Pérgola',
-    space: 'Zona Mirador Este',
+    space: 'Zona Mirador Este · Escalinata',
     elevation: '+14.0 m',
     description:
-      'Pabellón minimalista blanco con pérgola bioclimática y escalinata tallada en mampostería rústica sobre la pradera privada.',
-    aspect: 'portrait',
+      'Pabellón minimalista blanco con pérgola y zona de barbacoa elevado sobre la pradera privada, conectado por una escalinata tallada en piedra rústica.',
+    category: 'entorno',
+    aspect: 'landscape',
   },
   barbacoa2: {
     id: 'barbacoa2',
-    src: '/renders/Barbacoa2-scaled.jpg',
-    fallbackSrc: UPLOADED_DRON1,
-    fallbackPosition: '42% 48%',
-    title: 'Perspectiva desde la Pradera',
-    space: 'Recorrido Paisajístico',
+    src: '/assets/aistudio/Barbacoa2-scaled_50d9fe35.webp',
+    fallbackSrc: '/assets/aistudio/Barbacoa1-scaled_4f2c2f0f.webp',
+    title: 'Perspectiva desde el Pabellón Barbacoa',
+    space: 'Recorrido Paisajístico · Barra Exterior',
     elevation: '+16.0 m',
     description:
-      'Contraplano arquitectónico desde el pabellón exterior observando el escalonamiento pétreo y vegetal de ambas viviendas.',
+      'Contraplano arquitectónico desde el pabellón exterior con barra y comedor al aire libre observando el escalonamiento pétreo y vegetal de ambas villas.',
+    category: 'entorno',
     aspect: 'landscape',
   },
 };

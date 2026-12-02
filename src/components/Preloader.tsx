@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { PROJECT_COORDS_DMS } from '../data/projectData';
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -61,7 +62,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           {/* Top line */}
           <div className="relative z-10 flex items-center justify-between font-mono text-[11px] tracking-[0.22em] text-[#9D988F] uppercase">
             <span>VILLAS OSTOLAZA</span>
-            <span className="hidden sm:inline">43°18&apos;58&quot;N · 2°00&apos;32&quot;W</span>
+            <span className="hidden sm:inline">{PROJECT_COORDS_DMS}</span>
             <span>IGUELDO 84</span>
           </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SECTION_ANCHORS } from './data/projectData';
+import { ThemeProvider } from './context/ThemeContext';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { FloatingHUD } from './components/FloatingHUD';
@@ -43,20 +44,22 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0C0B] text-[#EAE6DF] relative">
-      {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
+    <ThemeProvider>
+      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] relative transition-colors duration-300">
+        {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
-      <CustomCursor />
-      <FloatingHUD activeSection={activeSection} />
+        <CustomCursor />
+        <FloatingHUD activeSection={activeSection} />
 
-      <main>
-        <HeroSection />
-        <SpatialScrollJourney />
-        <Model3DSection />
-        <FloorplansSection />
-        <GalleryAndMaterials />
-        <MetricsAndFooter />
-      </main>
-    </div>
+        <main>
+          <HeroSection />
+          <SpatialScrollJourney />
+          <Model3DSection />
+          <FloorplansSection />
+          <GalleryAndMaterials />
+          <MetricsAndFooter />
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }
