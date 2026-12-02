@@ -236,7 +236,8 @@ export function MetricsAndFooter() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={resetAndClose}
-            className="fixed inset-0 z-[85] bg-[#0B0C0B]/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            style={{ backgroundColor: 'var(--modal-backdrop)' }}
+            className="fixed inset-0 z-[85] backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           >
             <motion.div
               role="dialog"

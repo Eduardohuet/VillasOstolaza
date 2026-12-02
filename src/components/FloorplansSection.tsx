@@ -677,10 +677,10 @@ export function FloorplansSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className="mt-2 flex flex-wrap items-center justify-between gap-3 border border-[#B89B72]/50 bg-[#B89B72]/10 px-4 py-2.5 font-mono text-[10px] sm:text-[11px] text-[#EAE6DF]"
+              className="mt-2 flex flex-wrap items-center justify-between gap-3 border border-[var(--accent)]/55 bg-[var(--accent)]/10 px-4 py-2.5 font-mono text-[10px] sm:text-[11px] text-[var(--text-primary)]"
             >
               <div className="flex items-center gap-2.5">
-                <Ruler className="w-3.5 h-3.5 text-[#B89B72] shrink-0" />
+                <Ruler className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
                 <span>
                   {!rulerP1
                     ? 'MODO REGLA CAD (1:81) · Haz clic en el punto inicial sobre el plano.'
@@ -697,7 +697,7 @@ export function FloorplansSection() {
                     setRulerP2(null);
                     setRulerHover(null);
                   }}
-                  className="text-[#B89B72] hover:underline uppercase tracking-[0.14em]"
+                  className="text-[var(--accent)] hover:underline uppercase tracking-[0.14em]"
                 >
                   Limpiar cota
                 </button>
@@ -712,24 +712,24 @@ export function FloorplansSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className="mt-2 flex flex-wrap items-center justify-between gap-4 border border-[#4E6352] bg-[#0B0C0B] px-4 py-3 font-mono text-[10px] text-[#EAE6DF]"
+              className="mt-2 flex flex-wrap items-center justify-between gap-4 border border-[#4E6352] bg-[var(--bg-primary)] px-4 py-3 font-mono text-[10px] text-[var(--text-primary)]"
             >
               <div className="flex flex-wrap items-center gap-4">
-                <span className="text-[#82a889] uppercase tracking-[0.15em]">
+                <span className="text-[#4E6352] font-medium uppercase tracking-[0.15em]">
                   Calibrador Activo · Arrastra cualquier hotspot sobre el SVG
                 </span>
                 {calibratedTarget && (
-                  <span className="px-2 py-1 border border-[#EAE6DF]/15 bg-[#141614] tabular-nums">
+                  <span className="px-2 py-1 border border-[var(--border-subtle)] bg-[var(--bg-surface)] tabular-nums">
                     {calibratedTarget.code} {calibratedTarget.name}:{' '}
-                    <strong className="text-[#B89B72]">x={calibratedTarget.x}%</strong> ·{' '}
-                    <strong className="text-[#B89B72]">y={calibratedTarget.y}%</strong>
+                    <strong className="text-[var(--accent)]">x={calibratedTarget.x}%</strong> ·{' '}
+                    <strong className="text-[var(--accent)]">y={calibratedTarget.y}%</strong>
                   </span>
                 )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 {/* Live SHEET_WIDTH_MM calibration input */}
-                <label className="inline-flex items-center gap-2 text-[#9D988F]">
+                <label className="inline-flex items-center gap-2 text-[var(--text-muted)]">
                   <span className="uppercase tracking-[0.12em]">Lámina (mm):</span>
                   <input
                     type="number"
@@ -743,7 +743,7 @@ export function FloorplansSection() {
                         setSheetWidthMm(val);
                       }
                     }}
-                    className="w-20 px-2 py-1 bg-[#141614] border border-[#EAE6DF]/25 text-[#EAE6DF] tabular-nums focus:outline-none focus:border-[#B89B72]"
+                    className="w-20 px-2 py-1 bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] tabular-nums focus:outline-none focus:border-[var(--accent)]"
                   />
                   <span className="hidden xl:inline text-[9.5px] opacity-75">
                     (A3=420 · coche≈4.5m)
@@ -753,7 +753,7 @@ export function FloorplansSection() {
                 <button
                   type="button"
                   onClick={handleResetCalibration}
-                  className="px-2.5 py-1.5 border border-[#EAE6DF]/20 text-[#9D988F] hover:text-[#EAE6DF] hover:border-[#EAE6DF]/45 uppercase tracking-[0.12em] transition-colors"
+                  className="px-2.5 py-1.5 border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] uppercase tracking-[0.12em] transition-colors"
                 >
                   Restablecer
                 </button>
@@ -761,7 +761,7 @@ export function FloorplansSection() {
                 <button
                   type="button"
                   onClick={handleCopyCalibratedJson}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#B89B72] bg-[#B89B72] text-[#0B0C0B] font-medium uppercase tracking-[0.12em] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)] font-medium uppercase tracking-[0.12em] transition-colors"
                 >
                   {copiedJson ? (
                     <>
@@ -818,8 +818,8 @@ export function FloorplansSection() {
               {/* Loading State */}
               {svgLoading && (
                 <div className="flex flex-col items-center gap-3 text-center px-6">
-                  <div className="w-8 h-8 border border-[#B89B72]/60 border-t-[#B89B72] animate-spin" />
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-[#9D988F] uppercase">
+                  <div className="w-8 h-8 border border-[var(--accent)]/50 border-t-[var(--accent)] animate-spin" />
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-[var(--text-muted)] uppercase">
                     Cargando geometría CAD · {activeLevel.fileNameLabel}
                   </p>
                 </div>
@@ -827,18 +827,18 @@ export function FloorplansSection() {
 
               {/* Error / Fallback State */}
               {!svgLoading && svgError && (
-                <div className="max-w-md border border-[#EAE6DF]/18 bg-[#141614] p-6 text-center">
-                  <AlertTriangle className="w-6 h-6 text-[#B89B72] mx-auto mb-3" strokeWidth={1.5} />
-                  <p className="font-mono text-[11px] tracking-[0.16em] text-[#EAE6DF] uppercase">
+                <div className="max-w-md border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 text-center">
+                  <AlertTriangle className="w-6 h-6 text-[var(--accent)] mx-auto mb-3" strokeWidth={1.5} />
+                  <p className="font-mono text-[11px] tracking-[0.16em] text-[var(--text-primary)] uppercase">
                     Plano CAD no disponible ({activeLevel.fileNameLabel})
                   </p>
-                  <p className="mt-2 text-xs text-[#9D988F] font-light leading-relaxed">
+                  <p className="mt-2 text-xs text-[var(--text-muted)] font-light leading-relaxed">
                     {svgError}
                   </p>
                   <button
                     type="button"
                     onClick={() => setReloadNonce((n) => n + 1)}
-                    className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 border border-[#B89B72] text-[#B89B72] hover:bg-[#B89B72] hover:text-[#0B0C0B] font-mono text-[10px] tracking-[0.15em] uppercase transition-colors"
+                    className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] font-mono text-[10px] tracking-[0.15em] uppercase transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Reintentar carga</span>
@@ -905,7 +905,7 @@ export function FloorplansSection() {
                             y1={rulerMeasurement.y1}
                             x2={rulerMeasurement.x2}
                             y2={rulerMeasurement.y2}
-                            stroke="#B89B72"
+                            stroke="var(--accent)"
                             strokeWidth={1.6 / zoom}
                             strokeDasharray={rulerMeasurement.isLocked ? undefined : `${5 / zoom} ${4 / zoom}`}
                             initial={
@@ -923,7 +923,7 @@ export function FloorplansSection() {
                             y1={rulerMeasurement.y1 - rulerMeasurement.perpY * (8 / zoom)}
                             x2={rulerMeasurement.x1 + rulerMeasurement.perpX * (8 / zoom)}
                             y2={rulerMeasurement.y1 + rulerMeasurement.perpY * (8 / zoom)}
-                            stroke="#B89B72"
+                            stroke="var(--accent)"
                             strokeWidth={1.4 / zoom}
                           />
                           <line
@@ -931,7 +931,7 @@ export function FloorplansSection() {
                             y1={rulerMeasurement.y2 - rulerMeasurement.perpY * (8 / zoom)}
                             x2={rulerMeasurement.x2 + rulerMeasurement.perpX * (8 / zoom)}
                             y2={rulerMeasurement.y2 + rulerMeasurement.perpY * (8 / zoom)}
-                            stroke="#B89B72"
+                            stroke="var(--accent)"
                             strokeWidth={1.4 / zoom}
                           />
 
@@ -940,16 +940,16 @@ export function FloorplansSection() {
                             cx={rulerMeasurement.x1}
                             cy={rulerMeasurement.y1}
                             r={3.5 / zoom}
-                            fill="#0B0C0B"
-                            stroke="#B89B72"
+                            fill="var(--bg-primary)"
+                            stroke="var(--accent)"
                             strokeWidth={1.5 / zoom}
                           />
                           <circle
                             cx={rulerMeasurement.x2}
                             cy={rulerMeasurement.y2}
                             r={3.5 / zoom}
-                            fill="#B89B72"
-                            stroke="#0B0C0B"
+                            fill="var(--accent)"
+                            stroke="var(--bg-primary)"
                             strokeWidth={1.1 / zoom}
                           />
                         </svg>
@@ -963,9 +963,9 @@ export function FloorplansSection() {
                             top: `${(rulerMeasurement.midY / fittedH) * 100}%`,
                             transform: 'translate(-50%, -145%) scale(calc(1 / var(--zoom)))',
                           }}
-                          className="pointer-events-none absolute z-30 bg-[#0B0C0B]/95 border border-[#B89B72] px-2.5 py-1 shadow-xl whitespace-nowrap"
+                          className="pointer-events-none absolute z-30 bg-[var(--bg-surface)]/95 border border-[var(--accent)] px-2.5 py-1 shadow-xl whitespace-nowrap"
                         >
-                          <span className="font-mono text-[11px] font-medium text-[#B89B72] tabular-nums">
+                          <span className="font-mono text-[11px] font-medium text-[var(--accent)] tabular-nums">
                             {rulerMeasurement.distance.toFixed(2)} m
                           </span>
                         </div>
@@ -1011,8 +1011,8 @@ export function FloorplansSection() {
                                 <span
                                   className={`absolute inset-0 -m-1.5 rounded-full border ${
                                     isActive
-                                      ? 'border-[#B89B72] animate-ping opacity-55'
-                                      : 'border-[#B89B72]/50 opacity-35'
+                                      ? 'border-[var(--accent)] animate-ping opacity-55'
+                                      : 'border-[var(--accent)]/50 opacity-35'
                                   }`}
                                 />
                               )}
@@ -1022,11 +1022,11 @@ export function FloorplansSection() {
                                 className={`relative flex items-center justify-center w-7 h-7 rounded-full border font-mono text-[10px] font-semibold tabular-nums transition-colors shadow-lg ${
                                   calibrateMode
                                     ? isDragging
-                                      ? 'bg-[#4E6352] border-[#EAE6DF] text-[#EAE6DF] ring-2 ring-[#B89B72]'
-                                      : 'bg-[#0B0C0B]/95 border-[#6D8A73] text-[#EAE6DF] hover:border-[#B89B72]'
+                                      ? 'bg-[#4E6352] border-[var(--text-primary)] text-[#FAF8F4] ring-2 ring-[var(--accent)]'
+                                      : 'bg-[var(--bg-surface)]/95 border-[#4E6352] text-[var(--text-primary)] hover:border-[var(--accent)]'
                                     : isActive
-                                    ? 'bg-[#B89B72] border-[#EAE6DF] text-[#0B0C0B]'
-                                    : 'bg-[#0B0C0B]/92 border-[#B89B72] text-[#EAE6DF] hover:bg-[#B89B72] hover:text-[#0B0C0B]'
+                                    ? 'bg-[var(--accent)] border-[var(--bg-surface)] text-[var(--accent-contrast)]'
+                                    : 'bg-[var(--bg-surface)]/95 border-[var(--accent)] text-[var(--text-primary)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]'
                                 }`}
                               >
                                 {calibrateMode ? (
@@ -1038,10 +1038,10 @@ export function FloorplansSection() {
 
                               {/* Compact Label Tag on Hover or Calibration */}
                               {(isHovered || isDragging) && !selectedRoom && (
-                                <span className="pointer-events-none absolute left-1/2 -top-8 -translate-x-1/2 whitespace-nowrap bg-[#0B0C0B]/96 border border-[#B89B72]/75 px-2.5 py-0.5 font-mono text-[9.5px] tracking-[0.1em] text-[#EAE6DF] shadow-lg">
-                                  <span className="text-[#B89B72] mr-1.5">{hotspot.code}</span>
+                                <span className="pointer-events-none absolute left-1/2 -top-8 -translate-x-1/2 whitespace-nowrap bg-[var(--bg-surface)]/96 border border-[var(--accent)]/75 px-2.5 py-0.5 font-mono text-[9.5px] tracking-[0.1em] text-[var(--text-primary)] shadow-lg">
+                                  <span className="text-[var(--accent)] mr-1.5">{hotspot.code}</span>
                                   {hotspot.name} ·{' '}
-                                  <span className="text-[#B89B72]">{hotspot.area}</span>
+                                  <span className="text-[var(--accent)]">{hotspot.area}</span>
                                 </span>
                               )}
                             </button>
@@ -1062,11 +1062,15 @@ export function FloorplansSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 2 }}
                     transition={{ duration: 0.16 }}
-                    className="pointer-events-none absolute top-3.5 left-4 z-20 bg-[#0B0C0B]/95 border border-[#B89B72]/70 px-3 py-1.5 flex items-center gap-2.5"
+                    className="pointer-events-none absolute top-3.5 left-4 z-20 bg-[var(--hud-capsule-bg)] backdrop-blur-md border border-[var(--accent)]/70 px-3 py-1.5 flex items-center gap-2.5"
                   >
-                    <span className="font-mono text-[10px] text-[#B89B72]">{hoveredRoom.code}</span>
-                    <span className="text-xs text-[#EAE6DF] font-medium">{hoveredRoom.name}</span>
-                    <span className="font-mono text-[10.5px] text-[#B89B72] tabular-nums">
+                    <span className="font-mono text-[10px] text-[var(--accent)]">
+                      {hoveredRoom.code}
+                    </span>
+                    <span className="text-xs text-[var(--text-primary)] font-medium">
+                      {hoveredRoom.name}
+                    </span>
+                    <span className="font-mono text-[10.5px] text-[var(--accent)] tabular-nums">
                       {hoveredRoom.area}
                     </span>
                   </motion.div>
@@ -1075,7 +1079,7 @@ export function FloorplansSection() {
 
               {/* Pan Hint Indicator when Zoomed > 100% */}
               {zoom > 1.01 && !rulerMode && !calibrateMode && !selectedRoom && (
-                <div className="pointer-events-none absolute top-3.5 right-4 z-20 bg-[#0B0C0B]/88 border border-[#EAE6DF]/18 px-2.5 py-1 font-mono text-[9.5px] tracking-[0.14em] text-[#9D988F] uppercase">
+                <div className="pointer-events-none absolute top-3.5 right-4 z-20 bg-[var(--hud-capsule-bg)] backdrop-blur-md border border-[var(--hud-capsule-border)] px-2.5 py-1 font-mono text-[9.5px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                   Arrastra para desplazar · {Math.round(zoom * 100)}%
                 </div>
               )}
@@ -1129,14 +1133,17 @@ export function FloorplansSection() {
                     role="dialog"
                     aria-label={selectedRoom.name}
                     onPointerDown={(e) => e.stopPropagation()}
-                    className="absolute bottom-3.5 right-3.5 left-3.5 sm:left-auto sm:w-[400px] z-30 bg-[#0B0C0B]/97 border border-[#B89B72]/70 shadow-2xl overflow-hidden"
+                    className="absolute bottom-3.5 right-3.5 left-3.5 sm:left-auto sm:w-[400px] z-30 bg-[var(--bg-surface)]/97 backdrop-blur-md border border-[var(--accent)]/70 shadow-2xl overflow-hidden"
                   >
                     {/* Real Architectural Render Preview */}
-                    <div className="relative h-44 sm:h-48 w-full border-b border-[#EAE6DF]/12 group">
+                    <div className="relative h-44 sm:h-48 w-full border-b border-[var(--border-subtle)] group">
                       <ArchitecturalImage render={selectedRoom.render} priority />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C0B] via-transparent to-[#0B0C0B]/45" />
+                      <div
+                        style={{ background: 'var(--vignette-bottom)' }}
+                        className="pointer-events-none absolute inset-0 opacity-70"
+                      />
 
-                      <div className="absolute top-3 left-3 bg-[#0B0C0B]/90 border border-[#EAE6DF]/20 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[#B89B72] uppercase">
+                      <div className="absolute top-3 left-3 bg-[var(--hud-capsule-bg)] backdrop-blur-md border border-[var(--hud-capsule-border)] px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--accent)] uppercase">
                         {selectedRoom.villaLabel} · {selectedRoom.area}
                       </div>
 
@@ -1146,7 +1153,7 @@ export function FloorplansSection() {
                           onClick={() => setLightboxOpen(true)}
                           aria-label="Ampliar render a pantalla completa"
                           title="Pantalla completa"
-                          className="p-1.5 bg-[#0B0C0B]/90 border border-[#EAE6DF]/22 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                          className="p-1.5 bg-[var(--hud-capsule-bg)] backdrop-blur-md border border-[var(--hud-capsule-border)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
                         >
                           <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.6} />
                         </button>
@@ -1154,7 +1161,7 @@ export function FloorplansSection() {
                           type="button"
                           onClick={() => setSelectedRoomId(null)}
                           aria-label="Cerrar ficha de estancia"
-                          className="p-1.5 bg-[#0B0C0B]/90 border border-[#EAE6DF]/22 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                          className="p-1.5 bg-[var(--hud-capsule-bg)] backdrop-blur-md border border-[var(--hud-capsule-border)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
                         >
                           <X className="w-3.5 h-3.5" strokeWidth={1.6} />
                         </button>
@@ -1164,7 +1171,7 @@ export function FloorplansSection() {
                       <button
                         type="button"
                         onClick={() => setLightboxOpen(true)}
-                        className="absolute bottom-2.5 right-3 inline-flex items-center gap-1.5 bg-[#0B0C0B]/88 border border-[#EAE6DF]/20 hover:border-[#B89B72] px-2.5 py-1 font-mono text-[9.5px] tracking-[0.14em] text-[#EAE6DF] hover:text-[#B89B72] uppercase transition-colors"
+                        className="absolute bottom-2.5 right-3 inline-flex items-center gap-1.5 bg-[var(--hud-capsule-bg)] backdrop-blur-md border border-[var(--hud-capsule-border)] hover:border-[var(--accent)] px-2.5 py-1 font-mono text-[9.5px] tracking-[0.14em] text-[var(--text-primary)] hover:text-[var(--accent)] uppercase transition-colors"
                       >
                         <Maximize2 className="w-3 h-3" strokeWidth={1.5} />
                         <span>Ver render completo</span>
@@ -1174,21 +1181,21 @@ export function FloorplansSection() {
                     {/* Specification Copy */}
                     <div className="p-4 sm:p-5">
                       <div className="flex items-baseline justify-between gap-3">
-                        <h4 className="font-serif text-xl sm:text-2xl font-light text-[#EAE6DF] leading-tight">
+                        <h4 className="font-serif text-xl sm:text-2xl font-light text-[var(--text-primary)] leading-tight">
                           {selectedRoom.name}
                         </h4>
-                        <span className="font-mono text-[10px] text-[#9D988F] tabular-nums shrink-0">
+                        <span className="font-mono text-[10px] text-[var(--text-muted)] tabular-nums shrink-0">
                           {selectedRoom.render.elevation}
                         </span>
                       </div>
 
-                      <p className="mt-2 text-xs text-[#9D988F] font-light leading-relaxed">
+                      <p className="mt-2 text-xs text-[var(--text-muted)] font-light leading-relaxed">
                         {selectedRoom.description}
                       </p>
 
                       {/* Highlighted Materials */}
-                      <div className="mt-3.5 pt-3 border-t border-[#EAE6DF]/10">
-                        <p className="font-mono text-[9px] tracking-[0.18em] text-[#B89B72] uppercase flex items-center gap-1.5 mb-2">
+                      <div className="mt-3.5 pt-3 border-t border-[var(--border-subtle)]">
+                        <p className="font-mono text-[9px] tracking-[0.18em] text-[var(--accent)] uppercase flex items-center gap-1.5 mb-2">
                           <Sparkles className="w-3 h-3" strokeWidth={1.5} />
                           <span>Materiales Destacados</span>
                         </p>
@@ -1196,7 +1203,7 @@ export function FloorplansSection() {
                           {selectedRoom.materials.map((mat) => (
                             <span
                               key={mat}
-                              className="px-2 py-0.5 border border-[#EAE6DF]/16 bg-[#141614] font-mono text-[9.5px] text-[#EAE6DF]/85"
+                              className="px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-primary)] font-mono text-[9.5px] text-[var(--text-primary)]"
                             >
                               {mat}
                             </span>
@@ -1205,11 +1212,11 @@ export function FloorplansSection() {
                       </div>
 
                       {/* Room Prev / Next Navigation */}
-                      <div className="mt-4 pt-3 border-t border-[#EAE6DF]/10 flex items-center justify-between">
+                      <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
                         <button
                           type="button"
                           onClick={() => stepSelectedRoom(-1)}
-                          className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[#9D988F] hover:text-[#B89B72] transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
                         >
                           <ChevronLeft className="w-3.5 h-3.5" strokeWidth={1.6} />
                           <span>Anterior</span>
@@ -1217,7 +1224,7 @@ export function FloorplansSection() {
                         <button
                           type="button"
                           onClick={() => stepSelectedRoom(1)}
-                          className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[#9D988F] hover:text-[#B89B72] transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
                         >
                           <span>Siguiente estancia</span>
                           <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -1369,22 +1376,23 @@ export function FloorplansSection() {
             role="dialog"
             aria-modal="true"
             aria-label={`Render a pantalla completa: ${selectedRoom.name}`}
-            className="fixed inset-0 z-50 bg-[#0B0C0B]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-10"
+            style={{ backgroundColor: 'var(--modal-backdrop)' }}
+            className="fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center p-4 sm:p-10"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-6xl border border-[#EAE6DF]/18 bg-[#0B0C0B] overflow-hidden shadow-2xl"
+              className="relative w-full max-w-6xl border border-[var(--border-strong)] bg-[var(--bg-surface)] overflow-hidden shadow-2xl"
             >
               {/* Top Bar */}
-              <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#EAE6DF]/12 font-mono text-[10px] tracking-[0.18em] uppercase">
-                <span className="text-[#B89B72] truncate">
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[var(--border-subtle)] font-mono text-[10px] tracking-[0.18em] uppercase">
+                <span className="text-[var(--accent)] truncate">
                   {activeLevel.code} · {selectedRoom.villaLabel} · {selectedRoom.area}
                 </span>
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(false)}
                   aria-label="Cerrar vista ampliada"
-                  className="inline-flex items-center gap-1.5 text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
                 >
                   <span>Cerrar (ESC)</span>
                   <X className="w-4 h-4" strokeWidth={1.6} />
@@ -1392,17 +1400,17 @@ export function FloorplansSection() {
               </div>
 
               {/* Full Render */}
-              <div className="relative aspect-[16/10] max-h-[72vh] w-full bg-[#141614]">
+              <div className="relative aspect-[16/10] max-h-[72vh] w-full bg-[var(--bg-primary)]">
                 <ArchitecturalImage render={selectedRoom.render} priority />
               </div>
 
               {/* Footer Caption & Room Stepping */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 border-t border-[#EAE6DF]/12">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 border-t border-[var(--border-subtle)]">
                 <div>
-                  <h4 className="font-serif text-2xl font-light text-[#EAE6DF]">
+                  <h4 className="font-serif text-2xl font-light text-[var(--text-primary)]">
                     {selectedRoom.name}
                   </h4>
-                  <p className="mt-1 text-xs text-[#9D988F] font-light max-w-2xl">
+                  <p className="mt-1 text-xs text-[var(--text-muted)] font-light max-w-2xl">
                     {selectedRoom.description}
                   </p>
                 </div>
@@ -1410,14 +1418,14 @@ export function FloorplansSection() {
                   <button
                     type="button"
                     onClick={() => stepSelectedRoom(-1)}
-                    className="px-3 py-2 border border-[#EAE6DF]/20 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+                    className="px-3 py-2 border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
                   >
                     Anterior
                   </button>
                   <button
                     type="button"
                     onClick={() => stepSelectedRoom(1)}
-                    className="px-3 py-2 border border-[#EAE6DF]/20 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+                    className="px-3 py-2 border border-[var(--border-strong)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
                   >
                     Siguiente
                   </button>

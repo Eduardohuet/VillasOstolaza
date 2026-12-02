@@ -87,10 +87,11 @@ export function CustomCursor() {
   const hasLabel = label.length > 0;
   const diameter = hasLabel ? 92 : isInteractive ? 44 : 26;
 
-  const accentHex = isLight ? '#9A7B4F' : '#B89B72';
-  const idleBorder = isLight ? 'rgba(22, 23, 21, 0.45)' : 'rgba(234, 230, 223, 0.55)';
-  const labelBg = isLight ? 'rgba(22, 23, 21, 0.88)' : 'rgba(11, 12, 11, 0.84)';
-  const interactiveBg = isLight ? 'rgba(154, 123, 79, 0.14)' : 'rgba(184, 155, 114, 0.14)';
+  const accentHex = isLight ? '#8C6D46' : '#B89B72';
+  const idleBorder = isLight ? 'rgba(22, 23, 21, 0.42)' : 'rgba(234, 230, 223, 0.55)';
+  const labelBg = isLight ? 'rgba(250, 248, 244, 0.92)' : 'rgba(11, 12, 11, 0.84)';
+  const labelTextColor = isLight ? '#161715' : '#EAE6DF';
+  const interactiveBg = isLight ? 'rgba(140, 109, 70, 0.14)' : 'rgba(184, 155, 114, 0.14)';
 
   return (
     <motion.div
@@ -118,7 +119,10 @@ export function CustomCursor() {
         className="rounded-full border flex items-center justify-center backdrop-blur-[3px]"
       >
         {hasLabel ? (
-          <span className="font-mono text-[9px] tracking-[0.18em] text-[#EAE6DF] uppercase text-center px-2 leading-tight whitespace-nowrap">
+          <span
+            style={{ color: labelTextColor }}
+            className="font-mono text-[9px] tracking-[0.18em] uppercase text-center px-2 leading-tight whitespace-nowrap"
+          >
             {label}
           </span>
         ) : (

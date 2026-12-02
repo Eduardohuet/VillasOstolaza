@@ -643,13 +643,15 @@ export function Model3DSection() {
                   labelRefs.current[idx] = el;
                 }}
                 style={{ opacity: 0, transition: 'opacity 220ms ease' }}
-                className="absolute top-0 left-0 flex items-center gap-2.5 bg-[#0B0C0B]/92 border border-[#B89B72]/70 px-3 py-1.5 whitespace-nowrap"
+                className="absolute top-0 left-0 flex items-center gap-2.5 bg-[var(--hud-capsule-bg)] border border-[var(--accent)]/70 px-3 py-1.5 whitespace-nowrap shadow-md"
               >
-                <span className="font-mono text-[10px] tracking-[0.18em] text-[#B89B72] font-semibold">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--accent)] font-semibold">
                   {lvl.code}
                 </span>
-                <span className="text-[11px] text-[#EAE6DF] font-light">{lvl.title}</span>
-                <span className="font-mono text-[10px] text-[#9D988F] tabular-nums">
+                <span className="text-[11px] text-[var(--text-primary)] font-light">
+                  {lvl.title}
+                </span>
+                <span className="font-mono text-[10px] text-[var(--text-muted)] tabular-nums">
                   {lvl.cota}
                 </span>
               </div>
@@ -658,30 +660,34 @@ export function Model3DSection() {
 
           {/* Drag-and-Drop .GLB Overlay Cue */}
           {isDraggingFile && (
-            <div className="pointer-events-none absolute inset-4 z-40 border-2 border-dashed border-[#B89B72] bg-[#0B0C0B]/88 flex flex-col items-center justify-center gap-3 text-center">
-              <Upload className="w-8 h-8 text-[#B89B72]" strokeWidth={1.4} />
-              <p className="font-serif text-2xl text-[#EAE6DF]">Suelta tu archivo .GLB aquí</p>
-              <p className="font-mono text-[11px] tracking-[0.16em] text-[#9D988F] uppercase">
+            <div className="pointer-events-none absolute inset-4 z-40 border-2 border-dashed border-[var(--accent)] bg-[var(--modal-backdrop)] flex flex-col items-center justify-center gap-3 text-center">
+              <Upload className="w-8 h-8 text-[var(--accent)]" strokeWidth={1.4} />
+              <p className="font-serif text-2xl text-[var(--text-primary)]">
+                Suelta tu archivo .GLB aquí
+              </p>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-[var(--text-muted)] uppercase">
                 Sustitución instantánea en visor WebGL
               </p>
             </div>
           )}
 
           {/* Minimal Top-Left Architectural Telemetry Badge (solid/rgba surface, no backdrop-filter over WebGL) */}
-          <div className="pointer-events-none absolute top-4 left-4 sm:top-5 sm:left-5 z-20 flex flex-col gap-1 bg-[#0B0C0B]/86 border border-[#EAE6DF]/15 px-3.5 py-2.5">
+          <div className="pointer-events-none absolute top-4 left-4 sm:top-5 sm:left-5 z-20 flex flex-col gap-1 bg-[var(--hud-capsule-bg)] border border-[var(--hud-capsule-border)] px-3.5 py-2.5">
             <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.18em] uppercase">
-              <span className="text-[#B89B72]">
+              <span className="text-[var(--accent)]">
                 {customModelName ? `GLB · ${customModelName}` : 'VILLAS OSTOLAZA · 3D'}
               </span>
-              <span aria-hidden="true" className="text-[#EAE6DF]/30">
+              <span aria-hidden="true" className="text-[var(--text-muted)]/50">
                 |
               </span>
-              <span className="text-[#EAE6DF] tabular-nums">{formatSolarClock(solarHour)} h</span>
-              <span className="hidden sm:inline text-[#9D988F]">
+              <span className="text-[var(--text-primary)] tabular-nums">
+                {formatSolarClock(solarHour)} h
+              </span>
+              <span className="hidden sm:inline text-[var(--text-muted)]">
                 · {getSolarPhaseLabel(solarHour)}
               </span>
             </div>
-            <p className="text-[11px] text-[#9D988F] font-light hidden sm:block">
+            <p className="text-[11px] text-[var(--text-muted)] font-light hidden sm:block">
               {currentPresetMeta.note}
             </p>
           </div>
@@ -700,7 +706,7 @@ export function Model3DSection() {
               <button
                 type="button"
                 onClick={() => threeApiRef.current?.clearCustomGlb()}
-                className="inline-flex items-center gap-2 px-3 py-2 border border-[#B89B72] bg-[#0B0C0B]/90 text-[#EAE6DF] hover:bg-[#B89B72] hover:text-[#0B0C0B] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 border border-[var(--accent)] bg-[var(--hud-capsule-bg)] text-[var(--text-primary)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>Restaurar Villas</span>
@@ -709,7 +715,7 @@ export function Model3DSection() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-3 py-2 border border-[#EAE6DF]/20 bg-[#0B0C0B]/88 hover:border-[#B89B72] text-[#EAE6DF]/90 hover:text-[#B89B72] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 border border-[var(--hud-capsule-border)] bg-[var(--hud-capsule-bg)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
               >
                 <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span className="hidden md:inline">Cargar modelo .GLB propio</span>
@@ -721,7 +727,7 @@ export function Model3DSection() {
               <button
                 type="button"
                 onClick={() => setIsInteractive(false)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#B89B72]/70 bg-[#0B0C0B]/90 text-[#B89B72] hover:bg-[#B89B72] hover:text-[#0B0C0B] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[var(--accent)] bg-[var(--hud-capsule-bg)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
               >
                 <Lock className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span className="hidden sm:inline">Liberar scroll</span>
@@ -732,7 +738,7 @@ export function Model3DSection() {
               type="button"
               onClick={handleToggleFullscreen}
               aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#EAE6DF]/20 bg-[#0B0C0B]/88 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-[var(--hud-capsule-border)] bg-[var(--hud-capsule-bg)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] font-mono text-[10px] tracking-[0.14em] uppercase transition-colors"
             >
               {isFullscreen ? (
                 <Minimize2 className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -752,12 +758,12 @@ export function Model3DSection() {
                 type="button"
                 onClick={() => setIsInteractive(true)}
                 data-cursor="EXPLORAR"
-                className="pointer-events-auto inline-flex items-center gap-3 px-5 py-3 bg-[#0B0C0B]/88 border border-[#B89B72] text-[#EAE6DF] hover:bg-[#B89B72] hover:text-[#0B0C0B] font-mono text-[11px] tracking-[0.18em] uppercase transition-colors shadow-lg"
+                className="pointer-events-auto inline-flex items-center gap-3 px-5 py-3 bg-[var(--hud-capsule-bg)] border border-[var(--accent)] text-[var(--text-primary)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] font-mono text-[11px] tracking-[0.18em] uppercase transition-colors shadow-lg"
               >
                 <Hand className="w-4 h-4" strokeWidth={1.5} />
                 <span>Interactuar con la maqueta 3D</span>
               </button>
-              <span className="mt-2 font-mono text-[10px] tracking-[0.14em] text-[#EAE6DF]/80 bg-[#0B0C0B]/75 px-2.5 py-0.5 uppercase">
+              <span className="mt-2 font-mono text-[10px] tracking-[0.14em] text-[var(--text-primary)] bg-[var(--hud-capsule-bg)] border border-[var(--hud-capsule-border)] px-2.5 py-0.5 uppercase">
                 Scroll libre activo · Pulsa para orbitar y hacer zoom
               </span>
             </div>
@@ -765,7 +771,7 @@ export function Model3DSection() {
 
           {/* Error Banner if invalid GLB uploaded */}
           {glbError && (
-            <div className="absolute top-20 left-1/2 -translate-x-1/2 z-30 bg-[#1c1311] border border-[#E5A07D]/60 px-4 py-2 font-mono text-[11px] text-[#E5A07D]">
+            <div className="absolute top-20 left-1/2 -translate-x-1/2 z-30 bg-[var(--bg-surface)] border border-[#C85A3A]/70 px-4 py-2 font-mono text-[11px] text-[#C85A3A] shadow-lg">
               {glbError}
             </div>
           )}
@@ -776,7 +782,7 @@ export function Model3DSection() {
             <button
               type="button"
               onClick={() => setDockExpanded((v) => !v)}
-              className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#0B0C0B]/92 border border-b-0 border-[#EAE6DF]/20 text-[#9D988F] hover:text-[#B89B72] font-mono text-[10px] tracking-[0.16em] uppercase transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-1 bg-[var(--glass-bg)] border border-b-0 border-[var(--hud-capsule-border)] text-[var(--text-muted)] hover:text-[var(--accent)] font-mono text-[10px] tracking-[0.16em] uppercase transition-colors"
             >
               {dockExpanded ? (
                 <>
@@ -792,11 +798,11 @@ export function Model3DSection() {
             </button>
 
             {dockExpanded && (
-              <div className="w-full bg-[#0B0C0B]/94 border border-[#EAE6DF]/18 p-3 sm:p-4 flex flex-col gap-3">
+              <div className="w-full bg-[var(--glass-bg)] border border-[var(--hud-capsule-border)] p-3 sm:p-4 flex flex-col gap-3">
                 {/* Row 1: Camera Presets */}
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                  <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#9D988F] uppercase mr-1 shrink-0">
-                    <Camera className="w-3.5 h-3.5 text-[#B89B72]" strokeWidth={1.5} />
+                  <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[var(--text-muted)] uppercase mr-1 shrink-0">
+                    <Camera className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={1.5} />
                     Cámaras
                   </span>
                   {CAMERA_PRESETS.map((preset) => {
@@ -808,8 +814,8 @@ export function Model3DSection() {
                         onClick={() => handleSelectPreset(preset)}
                         className={`px-3 py-1.5 border font-mono text-[10px] tracking-[0.13em] uppercase transition-colors whitespace-nowrap shrink-0 ${
                           isActive
-                            ? 'border-[#B89B72] bg-[#B89B72] text-[#0B0C0B] font-medium'
-                            : 'border-[#EAE6DF]/15 bg-[#141614] text-[#EAE6DF]/85 hover:border-[#B89B72]/70'
+                            ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)] font-medium'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]'
                         }`}
                       >
                         {preset.label}
@@ -819,17 +825,17 @@ export function Model3DSection() {
                 </div>
 
                 {/* Row 2: Solar Study Slider + Architectural Mode Toggles */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2.5 border-t border-[#EAE6DF]/12">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2.5 border-t border-[var(--border-subtle)]">
                   {/* Solar Time Study Slider (07:00 - 22:00) */}
                   <div className="flex items-center gap-3 flex-1 min-w-0">
                     {isNight ? (
-                      <Moon className="w-4 h-4 text-[#B89B72] shrink-0" strokeWidth={1.5} />
+                      <Moon className="w-4 h-4 text-[var(--accent)] shrink-0" strokeWidth={1.5} />
                     ) : (
-                      <Sun className="w-4 h-4 text-[#B89B72] shrink-0" strokeWidth={1.5} />
+                      <Sun className="w-4 h-4 text-[var(--accent)] shrink-0" strokeWidth={1.5} />
                     )}
                     <label
                       htmlFor="ostolaza-solar-slider"
-                      className="font-mono text-[10px] tracking-[0.15em] text-[#9D988F] uppercase whitespace-nowrap"
+                      className="font-mono text-[10px] tracking-[0.15em] text-[var(--text-muted)] uppercase whitespace-nowrap"
                     >
                       Estudio Solar
                     </label>
@@ -841,9 +847,9 @@ export function Model3DSection() {
                       step={0.1}
                       value={solarHour}
                       onChange={(e) => setSolarHour(parseFloat(e.target.value))}
-                      className="w-full accent-[#B89B72] h-1 bg-[#EAE6DF]/20 cursor-pointer"
+                      className="w-full accent-[var(--accent)] h-1 bg-[var(--border-strong)] cursor-pointer"
                     />
-                    <span className="font-mono text-[11px] text-[#EAE6DF] tabular-nums w-12 text-right shrink-0">
+                    <span className="font-mono text-[11px] text-[var(--text-primary)] tabular-nums w-12 text-right shrink-0">
                       {formatSolarClock(solarHour)}
                     </span>
                   </div>
@@ -856,8 +862,8 @@ export function Model3DSection() {
                       onClick={() => setIsExploded((v) => !v)}
                       className={`inline-flex items-center gap-2 px-3 py-1.5 border font-mono text-[10px] tracking-[0.14em] uppercase transition-colors whitespace-nowrap disabled:opacity-40 ${
                         isExploded
-                          ? 'border-[#B89B72] bg-[#B89B72] text-[#0B0C0B] font-medium'
-                          : 'border-[#EAE6DF]/18 bg-[#141614] text-[#EAE6DF] hover:border-[#B89B72]'
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)] font-medium'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]'
                       }`}
                     >
                       <Layers className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -869,8 +875,8 @@ export function Model3DSection() {
                       onClick={() => setIsClayMode((v) => !v)}
                       className={`inline-flex items-center gap-2 px-3 py-1.5 border font-mono text-[10px] tracking-[0.14em] uppercase transition-colors whitespace-nowrap ${
                         isClayMode
-                          ? 'border-[#EAE6DF] bg-[#EAE6DF] text-[#0B0C0B] font-medium'
-                          : 'border-[#EAE6DF]/18 bg-[#141614] text-[#EAE6DF] hover:border-[#B89B72]'
+                          ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)] font-medium'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]'
                       }`}
                     >
                       <Box className="w-3.5 h-3.5" strokeWidth={1.5} />

@@ -4,7 +4,6 @@ import { ThemeProvider } from './context/ThemeContext';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { FloatingHUD } from './components/FloatingHUD';
-import { HeroSection } from './components/HeroSection';
 import { SpatialScrollJourney } from './components/SpatialScrollJourney';
 import { Model3DSection } from './components/Model3DSection';
 import { FloorplansSection } from './components/FloorplansSection';
@@ -13,7 +12,7 @@ import { MetricsAndFooter } from './components/MetricsAndFooter';
 
 export default function App() {
   const [preloaderDone, setPreloaderDone] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [activeSection, setActiveSection] = useState<string>('inicio');
 
   useEffect(() => {
     const ids = SECTION_ANCHORS.map((s) => s.id);
@@ -52,7 +51,6 @@ export default function App() {
         <FloatingHUD activeSection={activeSection} />
 
         <main>
-          <HeroSection />
           <SpatialScrollJourney />
           <Model3DSection />
           <FloorplansSection />

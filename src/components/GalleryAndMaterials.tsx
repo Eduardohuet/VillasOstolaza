@@ -8,6 +8,7 @@ import {
   type RenderCategory,
 } from '../data/projectData';
 import { ArchitecturalImage } from './ArchitecturalImage';
+import { useTheme } from '../context/ThemeContext';
 
 type FilterKey = 'todos' | RenderCategory;
 
@@ -39,6 +40,8 @@ const GALLERY_FILTERS: { id: FilterKey; label: string }[] = [
 ];
 
 export function GalleryAndMaterials() {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const galleryRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
 
@@ -188,7 +191,10 @@ export function GalleryAndMaterials() {
                       render={item}
                       imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C0B]/55 via-transparent to-transparent opacity-55 group-hover:opacity-25 transition-opacity duration-300" />
+                    <div
+                      style={{ background: 'var(--vignette-gallery)' }}
+                      className="pointer-events-none absolute inset-0 opacity-65 group-hover:opacity-20 transition-opacity duration-300"
+                    />
                   </button>
                   <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
                     <div>
@@ -230,7 +236,10 @@ export function GalleryAndMaterials() {
                       render={item}
                       imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C0B]/55 via-transparent to-transparent opacity-55 group-hover:opacity-25 transition-opacity duration-300" />
+                    <div
+                      style={{ background: 'var(--vignette-gallery)' }}
+                      className="pointer-events-none absolute inset-0 opacity-65 group-hover:opacity-20 transition-opacity duration-300"
+                    />
                   </button>
                   <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
                     <div>
@@ -345,25 +354,54 @@ export function GalleryAndMaterials() {
             </div>
 
             {/* Right: Synchronized Architectural Space Reveal Showcase */}
-            <div className="lg:col-span-6 relative border border-[var(--border-strong)] bg-[#0B0C0B] overflow-hidden min-h-[420px] flex flex-col justify-between">
-              <AnimatePresence mode="wait">
-                <motion.div
+            <div className="lg:col-span-6 relative border border-[var(--border-strong)] bg-[var(--bg-elevated)] overflow-hidden min-h-[420px] lg:min-h-[520px] flex flex-col justify-between">
+              {/* Direct crossfade without mode="wait" so clicks never flash black */}
+              <AnimatePresence initial={false}>
+                <motion.img
                   key={activeMaterial.id}
+                  src={activeMaterial.render.src}
+                  alt={`${activeMaterial.name} — ${activeMaterial.room}`}
+                  loading="eager"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0"
-                >
-                  <ArchitecturalImage render={activeMaterial.render} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0B] via-[#0B0C0B]/45 to-[#0B0C0B]/30" />
-                </motion.div>
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0 w-full h-full object-cover z-0"
+                />
               </AnimatePresence>
 
-              {/* Top Tag */}
-              <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-[#EAE6DF]/90">
-                <span className="text-[#B89B72]">Aplicación en Proyecto</span>
-                <span className="tabular-nums">{activeMaterial.cota}</span>
+              {/* Soft gradient strictly concentrated on the bottom ~42%, leaving top 60% completely sharp */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 bottom-0 h-[48%] z-[1] ${
+                  isLight
+                    ? 'bg-gradient-to-t from-[#F4F1EA]/95 via-[#F4F1EA]/55 to-transparent'
+                    : 'bg-gradient-to-t from-[#0B0C0B]/92 via-[#0B0C0B]/40 to-transparent'
+                }`}
+              />
+
+              {/* Top Tag (crisp translucent glass capsules over unobstructed photo) */}
+              <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.2em] uppercase">
+                <span
+                  className={`px-3 py-1.5 backdrop-blur-md border shadow-sm ${
+                    isLight
+                      ? 'bg-[#FAF8F4]/92 border-[#111210]/15 text-[#7A5B32] font-medium'
+                      : 'bg-[#0B0C0B]/75 border-[#EAE6DF]/18 text-[#B89B72]'
+                  }`}
+                >
+                  Aplicación en Proyecto
+                </span>
+                <span
+                  className={`px-3 py-1.5 backdrop-blur-md border shadow-sm tabular-nums ${
+                    isLight
+                      ? 'bg-[#FAF8F4]/92 border-[#111210]/15 text-[#111210]'
+                      : 'bg-[#0B0C0B]/75 border-[#EAE6DF]/18 text-[#EAE6DF]'
+                  }`}
+                >
+                  {activeMaterial.cota}
+                </span>
               </div>
 
               {/* Bottom Material Specification Overlay */}
@@ -374,23 +412,45 @@ export function GalleryAndMaterials() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <p className="font-mono text-[11px] tracking-[0.18em] text-[#B89B72] uppercase">
+                    <p
+                      className={`font-mono text-[11px] tracking-[0.18em] uppercase font-medium ${
+                        isLight ? 'text-[#7A5B32]' : 'text-[#B89B72]'
+                      }`}
+                    >
                       {activeMaterial.room}
                     </p>
-                    <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#EAE6DF]">
+                    <h3
+                      className={`mt-1.5 font-serif text-3xl sm:text-4xl font-light ${
+                        isLight ? 'text-[#111210]' : 'text-[#EAE6DF]'
+                      }`}
+                    >
                       {activeMaterial.name}
                     </h3>
-                    <p className="mt-3 text-sm text-[#EAE6DF]/85 font-light leading-relaxed max-w-lg">
+                    <p
+                      className={`mt-2.5 text-sm font-light leading-relaxed max-w-lg ${
+                        isLight ? 'text-[#1F201E]' : 'text-[#EAE6DF]/88'
+                      }`}
+                    >
                       {activeMaterial.description}
                     </p>
-                    <div className="mt-5 pt-4 border-t border-[#EAE6DF]/18 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.14em] text-[#9D988F] uppercase">
+                    <div
+                      className={`mt-5 pt-4 border-t flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.14em] uppercase ${
+                        isLight
+                          ? 'border-[#111210]/15 text-[#3F3D38]'
+                          : 'border-[#EAE6DF]/18 text-[#9D988F]'
+                      }`}
+                    >
                       <span>Acabado: {activeMaterial.finish}</span>
                       <button
                         type="button"
                         onClick={() => openLightbox(activeMaterial.render)}
-                        className="text-[#EAE6DF] hover:text-[#B89B72] transition-colors underline underline-offset-4"
+                        className={`transition-colors underline underline-offset-4 font-medium ${
+                          isLight
+                            ? 'text-[#111210] hover:text-[#7A5B32]'
+                            : 'text-[#EAE6DF] hover:text-[#B89B72]'
+                        }`}
                       >
                         Ampliar fotografía
                       </button>
@@ -415,20 +475,21 @@ export function GalleryAndMaterials() {
             role="dialog"
             aria-modal="true"
             aria-label={currentLightboxItem.title}
-            className="fixed inset-0 z-[80] bg-[#0B0C0B]/96 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
+            style={{ backgroundColor: 'var(--modal-backdrop)' }}
+            className="fixed inset-0 z-[80] backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
           >
             {/* Top Lightbox Bar */}
-            <div className="flex items-center justify-between gap-4 border-b border-[#EAE6DF]/12 pb-4">
-              <div className="font-mono text-[11px] tracking-[0.18em] text-[#9D988F] uppercase">
-                <span className="text-[#B89B72] tabular-nums">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+              <div className="font-mono text-[11px] tracking-[0.18em] text-[var(--text-muted)] uppercase">
+                <span className="text-[var(--accent)] tabular-nums">
                   {String((lightboxIndex ?? 0) + 1).padStart(2, '0')} /{' '}
                   {String(ALL_GALLERY.length).padStart(2, '0')}
                 </span>
-                <span aria-hidden="true" className="mx-2.5 text-[#EAE6DF]/30">
+                <span aria-hidden="true" className="mx-2.5 text-[var(--border-strong)]">
                   ·
                 </span>
-                <span className="text-[#EAE6DF]">{currentLightboxItem.space}</span>
-                <span aria-hidden="true" className="hidden sm:inline mx-2.5 text-[#EAE6DF]/30">
+                <span className="text-[var(--text-primary)]">{currentLightboxItem.space}</span>
+                <span aria-hidden="true" className="hidden sm:inline mx-2.5 text-[var(--border-strong)]">
                   ·
                 </span>
                 <span className="hidden sm:inline tabular-nums">
@@ -440,7 +501,7 @@ export function GalleryAndMaterials() {
                 <button
                   type="button"
                   onClick={() => setIsZoomed((z) => !z)}
-                  className="inline-flex items-center gap-2 px-3 py-2 border border-[#EAE6DF]/20 hover:border-[#B89B72] text-[#EAE6DF] font-mono text-[10px] tracking-[0.16em] uppercase transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-2 border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] font-mono text-[10px] tracking-[0.16em] uppercase transition-colors"
                 >
                   {isZoomed ? (
                     <>
@@ -459,7 +520,7 @@ export function GalleryAndMaterials() {
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Cerrar galería"
-                  className="p-2 border border-[#EAE6DF]/20 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                  className="p-2 border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
                 >
                   <X className="w-4 h-4" strokeWidth={1.5} />
                 </button>
@@ -472,7 +533,7 @@ export function GalleryAndMaterials() {
                 type="button"
                 onClick={() => stepLightbox(-1)}
                 aria-label="Imagen anterior"
-                className="absolute left-2 sm:left-4 z-20 p-3 border border-[#EAE6DF]/20 bg-[#0B0C0B]/70 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                className="absolute left-2 sm:left-4 z-20 p-3 border border-[var(--border-strong)] bg-[var(--hud-capsule-bg)] backdrop-blur-md hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" strokeWidth={1.5} />
               </button>
@@ -483,7 +544,7 @@ export function GalleryAndMaterials() {
                 animate={{ opacity: 1, scale: isZoomed ? 1.55 : 1 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => setIsZoomed((z) => !z)}
-                className="w-full max-w-5xl h-[62vh] sm:h-[70vh] border border-[#EAE6DF]/12 overflow-hidden cursor-zoom-in bg-[#0B0C0B]"
+                className="w-full max-w-5xl h-[62vh] sm:h-[70vh] border border-[var(--border-strong)] overflow-hidden cursor-zoom-in bg-[var(--bg-surface)]"
               >
                 <ArchitecturalImage render={currentLightboxItem} priority fit="contain" />
               </motion.div>
@@ -492,23 +553,23 @@ export function GalleryAndMaterials() {
                 type="button"
                 onClick={() => stepLightbox(1)}
                 aria-label="Imagen siguiente"
-                className="absolute right-2 sm:right-4 z-20 p-3 border border-[#EAE6DF]/20 bg-[#0B0C0B]/70 hover:border-[#B89B72] text-[#EAE6DF] hover:text-[#B89B72] transition-colors"
+                className="absolute right-2 sm:right-4 z-20 p-3 border border-[var(--border-strong)] bg-[var(--hud-capsule-bg)] backdrop-blur-md hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
               >
                 <ChevronRight className="w-5 h-5" strokeWidth={1.5} />
               </button>
             </div>
 
             {/* Bottom Caption */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#EAE6DF]/12 pt-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[var(--border-subtle)] pt-4">
               <div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#EAE6DF]">
+                <h3 className="font-serif text-2xl sm:text-3xl font-light text-[var(--text-primary)]">
                   {currentLightboxItem.title}
                 </h3>
-                <p className="mt-1 text-sm text-[#9D988F] font-light max-w-2xl">
+                <p className="mt-1 text-sm text-[var(--text-muted)] font-light max-w-2xl">
                   {currentLightboxItem.description}
                 </p>
               </div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#9D988F] uppercase shrink-0">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--text-muted)] uppercase shrink-0">
                 Villas Ostolaza · Donostia–San Sebastián
               </p>
             </div>

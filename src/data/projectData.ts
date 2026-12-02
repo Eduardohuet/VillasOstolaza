@@ -338,7 +338,7 @@ export const MATERIALS: MaterialItem[] = [
     swatchStyle:
       'linear-gradient(135deg, #9fa4a6 0%, #7c8285 50%, #5b6063 100%)',
     accentHex: '#9FA4A6',
-    render: RENDERS.dron1,
+    render: RENDERS.piscina2,
   },
   {
     id: 'marmol-verde',
@@ -513,8 +513,7 @@ export const PROMOTION_METRICS: MetricItem[] = [
 ];
 
 export const SECTION_ANCHORS = [
-  { id: 'hero', label: 'Inicio', cota: '+42m' },
-  { id: 'recorrido', label: 'Recorrido', cota: '+18m' },
+  { id: 'inicio', label: 'Inicio', cota: '+42m' },
   { id: 'maqueta-3d', label: 'Maqueta 3D', cota: '+12m' },
   { id: 'planos', label: 'Planos', cota: '+9m' },
   { id: 'galeria', label: 'Galería', cota: '+6m' },

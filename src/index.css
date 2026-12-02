@@ -28,23 +28,43 @@
   --border-subtle: rgba(234, 230, 223, 0.12);
   --border-strong: rgba(234, 230, 223, 0.24);
   --glass-bg: rgba(11, 12, 11, 0.84);
+  --hud-capsule-bg: rgba(11, 12, 11, 0.78);
+  --hud-capsule-border: rgba(234, 230, 223, 0.18);
+  --modal-backdrop: rgba(11, 12, 11, 0.92);
   --grid-line: rgba(234, 230, 223, 0.04);
   --grid-accent: rgba(184, 155, 114, 0.06);
+  --vignette-radial: radial-gradient(ellipse at center, transparent 52%, rgba(11, 12, 11, 0.34) 84%, rgba(11, 12, 11, 0.68) 100%);
+  --vignette-bottom: linear-gradient(to top, rgba(11, 12, 11, 0.88) 0%, rgba(11, 12, 11, 0.52) 24%, rgba(11, 12, 11, 0.14) 44%, transparent 62%);
+  --vignette-hero-bottom: linear-gradient(to top, rgba(11, 12, 11, 0.88) 0%, rgba(11, 12, 11, 0.56) 22%, rgba(11, 12, 11, 0.12) 40%, transparent 56%);
+  --vignette-top: linear-gradient(to bottom, rgba(11, 12, 11, 0.62) 0%, rgba(11, 12, 11, 0.22) 48%, transparent 100%);
+  --vignette-left: linear-gradient(to right, rgba(11, 12, 11, 0.45) 0%, rgba(11, 12, 11, 0.12) 34%, transparent 62%);
+  --vignette-hero-mist: radial-gradient(ellipse 68% 54% at 50% 48%, rgba(11, 12, 11, 0.48) 0%, rgba(11, 12, 11, 0.18) 58%, transparent 100%);
+  --vignette-gallery: linear-gradient(to top, rgba(11, 12, 11, 0.62) 0%, rgba(11, 12, 11, 0.14) 38%, transparent 70%);
 }
 
 :root[data-theme="light"] {
   --bg-primary: #F4F1EA;       /* Piedra Caliza cálida */
   --bg-surface: #FAF8F4;       /* Alabastro */
   --bg-elevated: #EDE9DF;      /* Caliza suave elevada */
-  --text-primary: #161715;     /* Obsidiana */
-  --text-muted: #5C5A55;       /* Gris Piedra */
-  --accent: #9A7B4F;           /* Bronce Oscuro */
+  --text-primary: #111210;     /* Negro Obsidiana sólido */
+  --text-muted: #3F3D38;       /* Piedra Oscura legible */
+  --accent: #7A5B32;           /* Bronce Profundo */
   --accent-contrast: #FAF8F4;
-  --border-subtle: rgba(22, 23, 21, 0.12);
-  --border-strong: rgba(22, 23, 21, 0.24);
-  --glass-bg: rgba(244, 241, 234, 0.88);
-  --grid-line: rgba(22, 23, 21, 0.055);
-  --grid-accent: rgba(154, 123, 79, 0.08);
+  --border-subtle: rgba(17, 18, 16, 0.12);
+  --border-strong: rgba(17, 18, 16, 0.24);
+  --glass-bg: rgba(244, 241, 234, 0.90);
+  --hud-capsule-bg: rgba(250, 248, 244, 0.92);
+  --hud-capsule-border: rgba(17, 18, 16, 0.15);
+  --modal-backdrop: rgba(244, 241, 234, 0.92);
+  --grid-line: rgba(17, 18, 16, 0.055);
+  --grid-accent: rgba(122, 91, 50, 0.09);
+  --vignette-radial: none;
+  --vignette-bottom: linear-gradient(to top, rgba(244, 241, 234, 0.98) 0%, rgba(244, 241, 234, 0.78) 52%, transparent 100%);
+  --vignette-hero-bottom: linear-gradient(to top, #F4F1EA 0%, rgba(244, 241, 234, 0.75) 55%, transparent 100%);
+  --vignette-top: none;
+  --vignette-left: none;
+  --vignette-hero-mist: none;
+  --vignette-gallery: linear-gradient(to top, rgba(244, 241, 234, 0.44) 0%, rgba(244, 241, 234, 0.08) 32%, transparent 60%);
 }
 
 /* View Transitions API radial theme sweep */
@@ -173,7 +193,7 @@ html.theme-transition-fallback *::after {
 /* Light Mode ("Piedra Caliza & Galería") CAD SVG Adaptation */
 :root[data-theme="light"] .cad-svg-scope {
   --cad-wall: #181917;         /* Carbón arquitectónico */
-  --cad-accent: #9A7B4F;       /* Bronce Oscuro */
+  --cad-accent: #8C6D46;       /* Bronce Oscuro */
   --cad-crimson: #85663C;
   --cad-green: #4E6352;
   --cad-garden: rgba(78, 99, 82, 0.42);

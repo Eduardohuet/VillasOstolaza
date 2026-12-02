@@ -53,14 +53,14 @@ export function Preloader({ onComplete }: PreloaderProps) {
             clipPath: 'inset(0% 0% 100% 0%)',
             transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-50 bg-[#0B0C0B] flex flex-col justify-between p-6 sm:p-10 md:p-14 select-none overflow-hidden"
+          className="fixed inset-0 z-50 bg-[var(--bg-primary)] flex flex-col justify-between p-6 sm:p-10 md:p-14 select-none overflow-hidden"
           aria-label="Cargando Villas Ostolaza"
         >
           {/* Subtle architectural blueprint grid */}
           <div className="pointer-events-none absolute inset-0 arch-grid-bg opacity-60" />
 
           {/* Top line */}
-          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] tracking-[0.22em] text-[#9D988F] uppercase">
+          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] tracking-[0.22em] text-[var(--text-muted)] uppercase">
             <span>VILLAS OSTOLAZA</span>
             <span className="hidden sm:inline">{PROJECT_COORDS_DMS}</span>
             <span>IGUELDO 84</span>
@@ -77,7 +77,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Terrain slope & base datum line */}
               <motion.path
                 d="M 24 226 L 616 226"
-                stroke="rgba(234,230,223,0.22)"
+                stroke="var(--border-strong)"
                 strokeWidth="1"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -87,7 +87,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Massive stone masonry plinth (basamento) */}
               <motion.path
                 d="M 76 226 L 76 138 L 538 138 L 538 176 L 584 176 L 584 226"
-                stroke="#EAE6DF"
+                stroke="var(--text-primary)"
                 strokeWidth="1.25"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -97,7 +97,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Left Villa upper cantilevered volume */}
               <motion.path
                 d="M 106 138 L 106 72 L 222 72 L 222 60 L 284 60 L 284 138"
-                stroke="#EAE6DF"
+                stroke="var(--text-primary)"
                 strokeWidth="1.25"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -107,7 +107,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Right Villa elevated upper volume */}
               <motion.path
                 d="M 316 138 L 316 54 L 444 54 L 444 42 L 508 42 L 508 138"
-                stroke="#EAE6DF"
+                stroke="var(--text-primary)"
                 strokeWidth="1.25"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -117,7 +117,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Infinity pool glazed ledges (bronze accent) */}
               <motion.path
                 d="M 76 138 L 136 138 L 136 154 L 76 154 M 256 138 L 326 138 L 326 154 L 256 154"
-                stroke="#B89B72"
+                stroke="var(--accent)"
                 strokeWidth="1.35"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -127,7 +127,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Upper terrace glazing frames & recessed woodwork */}
               <motion.path
                 d="M 118 84 L 210 84 L 210 112 L 118 112 Z M 330 68 L 432 68 L 432 104 L 330 104 Z"
-                stroke="rgba(184,155,114,0.75)"
+                stroke="var(--accent)"
+                strokeOpacity="0.75"
                 strokeWidth="1"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -137,7 +138,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Garage entrance portal at 0m */}
               <motion.path
                 d="M 284 226 L 284 184 L 392 184 L 392 226"
-                stroke="#B89B72"
+                stroke="var(--accent)"
                 strokeWidth="1.2"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -147,7 +148,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
               {/* Elevation callout hairlines */}
               <motion.path
                 d="M 540 42 L 598 42 M 540 138 L 598 138 M 584 226 L 598 226"
-                stroke="rgba(157,152,143,0.45)"
+                stroke="var(--text-muted)"
+                strokeOpacity="0.55"
                 strokeWidth="0.75"
                 strokeDasharray="3 3"
                 initial={{ pathLength: 0 }}
@@ -157,7 +159,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               <text
                 x="604"
                 y="45"
-                fill="#9D988F"
+                fill="var(--text-muted)"
                 fontSize="8.5"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -166,7 +168,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               <text
                 x="604"
                 y="141"
-                fill="#B89B72"
+                fill="var(--accent)"
                 fontSize="8.5"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -175,7 +177,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               <text
                 x="604"
                 y="229"
-                fill="#9D988F"
+                fill="var(--text-muted)"
                 fontSize="8.5"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -189,10 +191,10 @@ export function Preloader({ onComplete }: PreloaderProps) {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-8 text-center"
             >
-              <p className="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-[#EAE6DF] font-light uppercase">
+              <p className="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-[var(--text-primary)] font-light uppercase">
                 Villas Ostolaza
               </p>
-              <p className="mt-2 font-mono text-[10px] sm:text-[11px] tracking-[0.24em] text-[#9D988F] uppercase">
+              <p className="mt-2 font-mono text-[10px] sm:text-[11px] tracking-[0.24em] text-[var(--text-muted)] uppercase">
                 Donostia–San Sebastián · Rocalisa Homes
               </p>
             </motion.div>
@@ -201,19 +203,19 @@ export function Preloader({ onComplete }: PreloaderProps) {
           {/* Bottom progress bar & tabular counter */}
           <div className="relative z-10 flex items-end justify-between gap-6">
             <div className="flex-1 max-w-md">
-              <div className="h-[1px] w-full bg-[#EAE6DF]/12 overflow-hidden">
+              <div className="h-[1px] w-full bg-[var(--border-subtle)] overflow-hidden">
                 <div
-                  className="h-full bg-[#B89B72] transition-[width] duration-75 ease-out"
+                  className="h-full bg-[var(--accent)] transition-[width] duration-75 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="mt-2.5 font-mono text-[10px] tracking-[0.2em] text-[#9D988F] uppercase">
+              <p className="mt-2.5 font-mono text-[10px] tracking-[0.2em] text-[var(--text-muted)] uppercase">
                 Alzado Sur · Escala 1:100
               </p>
             </div>
-            <div className="font-mono text-3xl sm:text-4xl font-light text-[#EAE6DF] tabular-nums tracking-tight">
+            <div className="font-mono text-3xl sm:text-4xl font-light text-[var(--text-primary)] tabular-nums tracking-tight">
               {String(progress).padStart(3, '0')}
-              <span className="text-sm text-[#B89B72] ml-1">%</span>
+              <span className="text-sm text-[var(--accent)] ml-1">%</span>
             </div>
           </div>
         </motion.div>
